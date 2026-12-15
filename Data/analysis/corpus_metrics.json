@@ -1,0 +1,754 @@
+{
+  "input_condition": "score/confidence-provided canonical main analysis",
+  "universe": {
+    "papers": 500,
+    "comments": 17654,
+    "act_counts": {
+      "ASM": 14203,
+      "CAL": 3067,
+      "FLAG": 384
+    }
+  },
+  "scaffold": {
+    "strategies": [
+      "LEVERAGE",
+      "DEFEND",
+      "CONCEDE",
+      "CLARIFY",
+      "ACCEPT"
+    ],
+    "structural_act_determination": {
+      "numerator": 74067,
+      "denominator": 88270,
+      "percent": 83.90959555908009,
+      "unit": "comment-by-candidate-strategy inclusion/exclusion pair",
+      "assumption": "ASM attributes satisfy P1=yes OR P2=yes; enumerated domain excludes unresolved and no/no",
+      "invariant_strategy_memberships_by_act": {
+        "ASM": [
+          "LEVERAGE",
+          "DEFEND",
+          "CONCEDE",
+          "CLARIFY"
+        ],
+        "CAL": [
+          "LEVERAGE",
+          "DEFEND",
+          "CONCEDE",
+          "CLARIFY",
+          "ACCEPT"
+        ],
+        "FLAG": [
+          "LEVERAGE",
+          "DEFEND",
+          "CONCEDE",
+          "CLARIFY",
+          "ACCEPT"
+        ]
+      },
+      "attribute_dependent_pair": "ACCEPT membership for ASM depends on P2",
+      "exclusions_also_count": true,
+      "not_an_estimate_of": [
+        "accuracy",
+        "fraction of comments with act-only complete menus",
+        "observed menu availability with unresolved fields",
+        "safe automation"
+      ]
+    },
+    "observed_joint_ASM_attributes": [
+      {
+        "P1": "no",
+        "P2": "no",
+        "count": 40
+      },
+      {
+        "P1": "no",
+        "P2": "unresolved",
+        "count": 16
+      },
+      {
+        "P1": "no",
+        "P2": "yes",
+        "count": 7165
+      },
+      {
+        "P1": "unresolved",
+        "P2": "no",
+        "count": 17
+      },
+      {
+        "P1": "unresolved",
+        "P2": "unresolved",
+        "count": 254
+      },
+      {
+        "P1": "unresolved",
+        "P2": "yes",
+        "count": 260
+      },
+      {
+        "P1": "yes",
+        "P2": "no",
+        "count": 3348
+      },
+      {
+        "P1": "yes",
+        "P2": "unresolved",
+        "count": 305
+      },
+      {
+        "P1": "yes",
+        "P2": "yes",
+        "count": 2798
+      }
+    ],
+    "comments_with_entire_mapping_fixed_by_act": {
+      "numerator": 3451,
+      "denominator": 17654,
+      "percent": 19.547977795400477,
+      "unit": "comment, conditional on its selected act",
+      "includes": "CAL fixed menu and FLAG empty menu; ASM always has a P2-dependent ACCEPT decision",
+      "not_an_estimate_of": "actual interface automation coverage, since contested acts and all suggestions still require inspection"
+    },
+    "observed_no_active_ASM_branch": {
+      "numerator": 327,
+      "denominator": 14203,
+      "percent": 2.302330493557699,
+      "unresolved_without_another_yes": 287,
+      "resolved_no_no_guideline_violations": 40,
+      "interpretation": "Current mapping holds these comments for direct reading; do not impute valid combinations."
+    },
+    "observed_ASM_with_at_least_one_active_branch": {
+      "numerator": 13876,
+      "denominator": 14203,
+      "percent": 97.6976695064423
+    },
+    "observed_P1_yes_P2_unresolved": 305,
+    "observed_menu_sizes_including_zero": {
+      "0": 711,
+      "3": 3067,
+      "4": 3653,
+      "5": 10223
+    },
+    "observed_comments_with_all_candidate_memberships_resolved": {
+      "numerator": 17022,
+      "denominator": 17654,
+      "percent": 96.42007477059023,
+      "note": "Includes CAL and FLAG fixed menus and ASM with active branch and resolved P2. Requires reading attributes, so not act-only coverage."
+    },
+    "P2_final_stage_support_tiers": {
+      "unresolved": 575,
+      "2_of_2": 1088,
+      "3_of_3": 8646,
+      "2_of_3": 3894
+    }
+  },
+  "area_analysis": {
+    "unit": "comments grouped by their paper's recorded primary area",
+    "denominator": "all original comments in each area, including FLAG",
+    "uncertainty_scope": "Descriptive finite-sample rates, not confidence bounds or cross-venue generalization.",
+    "global_CAL_comment_share": {
+      "numerator": 3067,
+      "denominator": 17654,
+      "percent": 17.372833352214794
+    },
+    "minimum": {
+      "primary_area": "causal reasoning",
+      "papers": 12,
+      "accepted_papers": 5,
+      "rejected_papers": 7,
+      "comments": 467,
+      "act_counts": {
+        "ASM": 398,
+        "CAL": 58,
+        "FLAG": 11
+      },
+      "CAL_comment_share": {
+        "numerator": 58,
+        "denominator": 467,
+        "percent": 12.419700214132762
+      }
+    },
+    "maximum": {
+      "primary_area": "learning theory",
+      "papers": 17,
+      "accepted_papers": 7,
+      "rejected_papers": 10,
+      "comments": 493,
+      "act_counts": {
+        "ASM": 373,
+        "CAL": 107,
+        "FLAG": 13
+      },
+      "CAL_comment_share": {
+        "numerator": 107,
+        "denominator": 493,
+        "percent": 21.703853955375255
+      }
+    },
+    "areas": [
+      {
+        "primary_area": "causal reasoning",
+        "papers": 12,
+        "accepted_papers": 5,
+        "rejected_papers": 7,
+        "comments": 467,
+        "act_counts": {
+          "ASM": 398,
+          "CAL": 58,
+          "FLAG": 11
+        },
+        "CAL_comment_share": {
+          "numerator": 58,
+          "denominator": 467,
+          "percent": 12.419700214132762
+        }
+      },
+      {
+        "primary_area": "learning on graphs and other geometries & topologies",
+        "papers": 17,
+        "accepted_papers": 6,
+        "rejected_papers": 11,
+        "comments": 630,
+        "act_counts": {
+          "ASM": 524,
+          "CAL": 81,
+          "FLAG": 25
+        },
+        "CAL_comment_share": {
+          "numerator": 81,
+          "denominator": 630,
+          "percent": 12.857142857142858
+        }
+      },
+      {
+        "primary_area": "probabilistic methods (Bayesian methods, variational inference, sampling, UQ, etc.)",
+        "papers": 16,
+        "accepted_papers": 7,
+        "rejected_papers": 9,
+        "comments": 547,
+        "act_counts": {
+          "CAL": 84,
+          "ASM": 441,
+          "FLAG": 22
+        },
+        "CAL_comment_share": {
+          "numerator": 84,
+          "denominator": 547,
+          "percent": 15.356489945155394
+        }
+      },
+      {
+        "primary_area": "generative models",
+        "papers": 37,
+        "accepted_papers": 15,
+        "rejected_papers": 22,
+        "comments": 1256,
+        "act_counts": {
+          "ASM": 1032,
+          "CAL": 203,
+          "FLAG": 21
+        },
+        "CAL_comment_share": {
+          "numerator": 203,
+          "denominator": 1256,
+          "percent": 16.162420382165607
+        }
+      },
+      {
+        "primary_area": "applications to robotics, autonomy, planning",
+        "papers": 17,
+        "accepted_papers": 7,
+        "rejected_papers": 10,
+        "comments": 601,
+        "act_counts": {
+          "ASM": 496,
+          "CAL": 99,
+          "FLAG": 6
+        },
+        "CAL_comment_share": {
+          "numerator": 99,
+          "denominator": 601,
+          "percent": 16.472545757071547
+        }
+      },
+      {
+        "primary_area": "transfer learning, meta learning, and lifelong learning",
+        "papers": 18,
+        "accepted_papers": 7,
+        "rejected_papers": 11,
+        "comments": 631,
+        "act_counts": {
+          "CAL": 104,
+          "ASM": 520,
+          "FLAG": 7
+        },
+        "CAL_comment_share": {
+          "numerator": 104,
+          "denominator": 631,
+          "percent": 16.48177496038035
+        }
+      },
+      {
+        "primary_area": "infrastructure, software libraries, hardware, systems, etc.",
+        "papers": 11,
+        "accepted_papers": 4,
+        "rejected_papers": 7,
+        "comments": 321,
+        "act_counts": {
+          "ASM": 260,
+          "CAL": 53,
+          "FLAG": 8
+        },
+        "CAL_comment_share": {
+          "numerator": 53,
+          "denominator": 321,
+          "percent": 16.510903426791277
+        }
+      },
+      {
+        "primary_area": "foundation or frontier models, including LLMs",
+        "papers": 54,
+        "accepted_papers": 22,
+        "rejected_papers": 32,
+        "comments": 1833,
+        "act_counts": {
+          "ASM": 1492,
+          "CAL": 304,
+          "FLAG": 37
+        },
+        "CAL_comment_share": {
+          "numerator": 304,
+          "denominator": 1833,
+          "percent": 16.5848336061102
+        }
+      },
+      {
+        "primary_area": "applications to computer vision, audio, language, and other modalities",
+        "papers": 48,
+        "accepted_papers": 19,
+        "rejected_papers": 29,
+        "comments": 1546,
+        "act_counts": {
+          "ASM": 1253,
+          "CAL": 258,
+          "FLAG": 35
+        },
+        "CAL_comment_share": {
+          "numerator": 258,
+          "denominator": 1546,
+          "percent": 16.6882276843467
+        }
+      },
+      {
+        "primary_area": "applications to physical sciences (physics, chemistry, biology, etc.)",
+        "papers": 23,
+        "accepted_papers": 9,
+        "rejected_papers": 14,
+        "comments": 835,
+        "act_counts": {
+          "ASM": 674,
+          "CAL": 141,
+          "FLAG": 20
+        },
+        "CAL_comment_share": {
+          "numerator": 141,
+          "denominator": 835,
+          "percent": 16.88622754491018
+        }
+      },
+      {
+        "primary_area": "alignment, fairness, safety, privacy, and societal considerations",
+        "papers": 36,
+        "accepted_papers": 13,
+        "rejected_papers": 23,
+        "comments": 1270,
+        "act_counts": {
+          "CAL": 217,
+          "ASM": 1026,
+          "FLAG": 27
+        },
+        "CAL_comment_share": {
+          "numerator": 217,
+          "denominator": 1270,
+          "percent": 17.086614173228348
+        }
+      },
+      {
+        "primary_area": "other topics in machine learning (i.e., none of the above)",
+        "papers": 21,
+        "accepted_papers": 7,
+        "rejected_papers": 14,
+        "comments": 780,
+        "act_counts": {
+          "ASM": 631,
+          "CAL": 134,
+          "FLAG": 15
+        },
+        "CAL_comment_share": {
+          "numerator": 134,
+          "denominator": 780,
+          "percent": 17.17948717948718
+        }
+      },
+      {
+        "primary_area": "reinforcement learning",
+        "papers": 27,
+        "accepted_papers": 10,
+        "rejected_papers": 17,
+        "comments": 987,
+        "act_counts": {
+          "ASM": 789,
+          "CAL": 172,
+          "FLAG": 26
+        },
+        "CAL_comment_share": {
+          "numerator": 172,
+          "denominator": 987,
+          "percent": 17.426545086119553
+        }
+      },
+      {
+        "primary_area": "learning on time series and dynamical systems",
+        "papers": 16,
+        "accepted_papers": 6,
+        "rejected_papers": 10,
+        "comments": 630,
+        "act_counts": {
+          "CAL": 114,
+          "ASM": 497,
+          "FLAG": 19
+        },
+        "CAL_comment_share": {
+          "numerator": 114,
+          "denominator": 630,
+          "percent": 18.095238095238095
+        }
+      },
+      {
+        "primary_area": "optimization",
+        "papers": 21,
+        "accepted_papers": 8,
+        "rejected_papers": 13,
+        "comments": 817,
+        "act_counts": {
+          "ASM": 652,
+          "CAL": 148,
+          "FLAG": 17
+        },
+        "CAL_comment_share": {
+          "numerator": 148,
+          "denominator": 817,
+          "percent": 18.115055079559365
+        }
+      },
+      {
+        "primary_area": "applications to neuroscience & cognitive science",
+        "papers": 14,
+        "accepted_papers": 6,
+        "rejected_papers": 8,
+        "comments": 513,
+        "act_counts": {
+          "ASM": 410,
+          "CAL": 94,
+          "FLAG": 9
+        },
+        "CAL_comment_share": {
+          "numerator": 94,
+          "denominator": 513,
+          "percent": 18.323586744639375
+        }
+      },
+      {
+        "primary_area": "datasets and benchmarks",
+        "papers": 33,
+        "accepted_papers": 13,
+        "rejected_papers": 20,
+        "comments": 1202,
+        "act_counts": {
+          "CAL": 230,
+          "ASM": 944,
+          "FLAG": 28
+        },
+        "CAL_comment_share": {
+          "numerator": 230,
+          "denominator": 1202,
+          "percent": 19.13477537437604
+        }
+      },
+      {
+        "primary_area": "neurosymbolic & hybrid AI systems (physics-informed, logic & formal reasoning, etc.)",
+        "papers": 12,
+        "accepted_papers": 5,
+        "rejected_papers": 7,
+        "comments": 430,
+        "act_counts": {
+          "ASM": 337,
+          "FLAG": 7,
+          "CAL": 86
+        },
+        "CAL_comment_share": {
+          "numerator": 86,
+          "denominator": 430,
+          "percent": 20.0
+        }
+      },
+      {
+        "primary_area": "interpretability and explainable AI",
+        "papers": 21,
+        "accepted_papers": 8,
+        "rejected_papers": 13,
+        "comments": 783,
+        "act_counts": {
+          "ASM": 611,
+          "CAL": 157,
+          "FLAG": 15
+        },
+        "CAL_comment_share": {
+          "numerator": 157,
+          "denominator": 783,
+          "percent": 20.051085568326947
+        }
+      },
+      {
+        "primary_area": "unsupervised, self-supervised, semi-supervised, and supervised representation learning",
+        "papers": 29,
+        "accepted_papers": 10,
+        "rejected_papers": 19,
+        "comments": 1082,
+        "act_counts": {
+          "ASM": 843,
+          "CAL": 223,
+          "FLAG": 16
+        },
+        "CAL_comment_share": {
+          "numerator": 223,
+          "denominator": 1082,
+          "percent": 20.609981515711645
+        }
+      },
+      {
+        "primary_area": "learning theory",
+        "papers": 17,
+        "accepted_papers": 7,
+        "rejected_papers": 10,
+        "comments": 493,
+        "act_counts": {
+          "ASM": 373,
+          "CAL": 107,
+          "FLAG": 13
+        },
+        "CAL_comment_share": {
+          "numerator": 107,
+          "denominator": 493,
+          "percent": 21.703853955375255
+        }
+      }
+    ],
+    "min_accepted_papers_in_area": 4,
+    "min_rejected_papers_in_area": 7,
+    "min_papers_in_area": 11,
+    "max_papers_in_area": 54
+  },
+  "schema": "reviewmap-corpus-and-scaffold-metrics-v1",
+  "comment_length": {
+    "unit": "Whitespace-separated words per released comment in Strengths or Weaknesses.",
+    "pooled_comments": 12659,
+    "unadjusted": {
+      "Strength": {
+        "median_words": 22,
+        "CAL_share": {
+          "numerator": 1819,
+          "denominator": 5269,
+          "percent": 34.522679825393816
+        }
+      },
+      "Weakness": {
+        "median_words": 37.0,
+        "CAL_share": {
+          "numerator": 905,
+          "denominator": 7390,
+          "percent": 12.246278755074425
+        }
+      }
+    },
+    "unadjusted_strength_to_weakness_ratio": 2.8190342973443125,
+    "fixed_bands": {
+      "bands": [
+        {
+          "upper_bound_words": 10,
+          "pooled_count": 995,
+          "sections": {
+            "Strength": {
+              "numerator": 87,
+              "denominator": 565,
+              "percent": 15.398230088495575
+            },
+            "Weakness": {
+              "numerator": 34,
+              "denominator": 430,
+              "percent": 7.906976744186046
+            }
+          }
+        },
+        {
+          "upper_bound_words": 20,
+          "pooled_count": 2876,
+          "sections": {
+            "Strength": {
+              "numerator": 487,
+              "denominator": 1751,
+              "percent": 27.81267846944603
+            },
+            "Weakness": {
+              "numerator": 93,
+              "denominator": 1125,
+              "percent": 8.266666666666667
+            }
+          }
+        },
+        {
+          "upper_bound_words": 40,
+          "pooled_count": 4526,
+          "sections": {
+            "Strength": {
+              "numerator": 775,
+              "denominator": 2043,
+              "percent": 37.934410181106216
+            },
+            "Weakness": {
+              "numerator": 289,
+              "denominator": 2483,
+              "percent": 11.639146194120016
+            }
+          }
+        },
+        {
+          "upper_bound_words": 80,
+          "pooled_count": 3230,
+          "sections": {
+            "Strength": {
+              "numerator": 398,
+              "denominator": 797,
+              "percent": 49.937264742785445
+            },
+            "Weakness": {
+              "numerator": 351,
+              "denominator": 2433,
+              "percent": 14.426633785450061
+            }
+          }
+        },
+        {
+          "upper_bound_words": null,
+          "pooled_count": 1032,
+          "sections": {
+            "Strength": {
+              "numerator": 72,
+              "denominator": 113,
+              "percent": 63.716814159292035
+            },
+            "Weakness": {
+              "numerator": 138,
+              "denominator": 919,
+              "percent": 15.01632208922742
+            }
+          }
+        }
+      ],
+      "standardized_CAL_percent": {
+        "Strength": 39.0279453375032,
+        "Weakness": 11.566160233152068
+      },
+      "strength_to_weakness_ratio": 3.3743216893742707
+    },
+    "pooled_quintiles": {
+      "bands": [
+        {
+          "upper_bound_words": 16.0,
+          "pooled_count": 2598,
+          "sections": {
+            "Strength": {
+              "numerator": 342,
+              "denominator": 1567,
+              "percent": 21.825143586470965
+            },
+            "Weakness": {
+              "numerator": 75,
+              "denominator": 1031,
+              "percent": 7.274490785645005
+            }
+          }
+        },
+        {
+          "upper_bound_words": 25.0,
+          "pooled_count": 2707,
+          "sections": {
+            "Strength": {
+              "numerator": 497,
+              "denominator": 1495,
+              "percent": 33.24414715719063
+            },
+            "Weakness": {
+              "numerator": 119,
+              "denominator": 1212,
+              "percent": 9.818481848184819
+            }
+          }
+        },
+        {
+          "upper_bound_words": 36.0,
+          "pooled_count": 2443,
+          "sections": {
+            "Strength": {
+              "numerator": 411,
+              "denominator": 1052,
+              "percent": 39.06844106463878
+            },
+            "Weakness": {
+              "numerator": 171,
+              "denominator": 1391,
+              "percent": 12.293314162473042
+            }
+          }
+        },
+        {
+          "upper_bound_words": 54.0,
+          "pooled_count": 2410,
+          "sections": {
+            "Strength": {
+              "numerator": 346,
+              "denominator": 741,
+              "percent": 46.69365721997301
+            },
+            "Weakness": {
+              "numerator": 219,
+              "denominator": 1669,
+              "percent": 13.121629718394248
+            }
+          }
+        },
+        {
+          "upper_bound_words": null,
+          "pooled_count": 2501,
+          "sections": {
+            "Strength": {
+              "numerator": 223,
+              "denominator": 414,
+              "percent": 53.86473429951691
+            },
+            "Weakness": {
+              "numerator": 321,
+              "denominator": 2087,
+              "percent": 15.380929563967417
+            }
+          }
+        }
+      ],
+      "standardized_CAL_percent": {
+        "Strength": 38.65907617476151,
+        "Weakness": 11.501789745151774
+      },
+      "strength_to_weakness_ratio": 3.361135704211343
+    }
+  }
+}

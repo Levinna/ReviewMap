@@ -1,0 +1,97 @@
+{
+  "schema": "reviewmap-dev-level1-protocol-v1",
+  "scope": {
+    "papers": 12,
+    "reviewer_paper_instances": 47,
+    "comments": 470,
+    "human_labels": 2350,
+    "annotation_level": "Level 1: ASM/CAL/FLAG",
+    "condition": "score and confidence provided"
+  },
+  "annotators": {
+    "H1": {
+      "role": "author annotator"
+    },
+    "H2": {
+      "role": "additional ML graduate annotator"
+    },
+    "H3": {
+      "role": "additional ML graduate annotator"
+    },
+    "H4": {
+      "role": "additional ML graduate annotator"
+    },
+    "H5": {
+      "role": "additional ML graduate annotator"
+    }
+  },
+  "procedure": {
+    "recruitment": "The author invited four ML graduate students from neighboring laboratories to annotate the development set after the initial author annotation.",
+    "participation": "Voluntary and unpaid; acknowledgment upon acceptance was promised.",
+    "guidance": "Shared annotation guideline; no additional task training.",
+    "independence": "Each annotator coded all comments independently, without model outputs or other annotators' labels. No adjudication.",
+    "consent": "The four additional annotators agreed to research use and public sharing of their annotations.",
+    "consent_mode": "Not specified.",
+    "rights": "The annotators consented to research use and public sharing. The human annotation columns have no separate license in this repository. See Data/LICENSE."
+  },
+  "reading_materials": {
+    "all_humans": [
+      "paper title",
+      "abstract",
+      "sectioned comments and identifiers",
+      "reviewer scores and confidence",
+      "shared annotation guideline"
+    ],
+    "additional_four": "Their sheets request Level-1 judgments from the abstract and review context; they omit keywords, abstract claim extraction, and Level-2 fields.",
+    "author_anchor": "The author annotator's materials also include keywords, a task to extract claims from the abstract, and Level-2 fields. This release evaluates only the Level-1 labels.",
+    "full_paper_attachments": false,
+    "guideline_wording": "The guideline mentions introduction and conclusion; these were not supplied.",
+    "external_consultation": "Not recorded."
+  },
+  "model_names": {
+    "Qwen": "Qwen 3.5 (27B dense)",
+    "Nemotron": "Nemotron 3-Super (12B active / 120B total)",
+    "Gemma": "Gemma 4 (31B dense)",
+    "ChatGPT": "GPT-5.5 via ChatGPT",
+    "Gemini": "Gemini 3.1 Pro",
+    "Opus 4.6": "Claude Opus 4.6"
+  },
+  "frontier_collection": "Manual chat-UI sessions, three runs per paper for each of the three frontier models (108 sessions).",
+  "aggregation": {
+    "human_reference": "Mode; ties ASM > CAL > FLAG. One item has no strict majority.",
+    "model_votes": "Mode over available runs; ties choose the first available run in order 1, 2, 3.",
+    "panel_votes": {
+      "Open-weight panel": [
+        "Qwen",
+        "Nemotron",
+        "Gemma"
+      ],
+      "Frontier panel": [
+        "ChatGPT",
+        "Gemini",
+        "Opus 4.6"
+      ]
+    },
+    "panel_tie_rule": "First member in the listed order.",
+    "missing_runs": "null denotes a missing item, not FLAG; two Gemma items have only run 2 available.",
+    "raw_duplicate_rule": "Last row wins; excluded keys and missing expected keys are documented in provenance.",
+    "outside_universe": "Generated keys outside the original 470 comments are excluded and audited.",
+    "Level2": "Only Level-1 labels are exported and evaluated in this development validation file."
+  },
+  "metric_conventions": {
+    "class_order": [
+      "ASM",
+      "CAL",
+      "FLAG"
+    ],
+    "zero_denominator_PRF": 0,
+    "undefined_kappa": null,
+    "pairwise_and_panel_confusion": "rows = first/reference labels, columns = second/predicted labels"
+  },
+  "interpretation": [
+    "The human mode is a comparison reference, not an adjudicated gold standard.",
+    "Human validation covers acts only.",
+    "Agreement on unanimous or contested subsets is conditional; report the full-set comparison alongside it.",
+    "Agreement does not establish statistical equivalence or downstream utility."
+  ]
+}

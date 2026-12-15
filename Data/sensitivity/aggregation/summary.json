@@ -1,0 +1,1441 @@
+{
+  "schema": "reviewmap-aggregation-v2",
+  "condition": "reviewer_score_and_confidence_removed",
+  "model_order": [
+    "qwen",
+    "nemotron",
+    "gemma"
+  ],
+  "rules": {
+    "runs": 3,
+    "models": 3,
+    "minimum_attribute_support": 2,
+    "act_run_ties": "first available run",
+    "act_model_ties": "ordered model list",
+    "act_model_missing_invalid": "excluded from act voting; all missing retains code=null with zero support",
+    "duplicates": "last row wins in listed file order; matches historical loaders",
+    "universe": "input segmented comment IDs; exclude extra generated IDs, retain missing expected IDs",
+    "attribute_states": [
+      "yes",
+      "no",
+      "unresolved",
+      "not_applicable"
+    ]
+  },
+  "corpus": {
+    "comments": 17654,
+    "papers": 500,
+    "reviewer_paper_instances": 1955,
+    "act_distribution": {
+      "ASM": 14234,
+      "CAL": 3049,
+      "FLAG": 371
+    },
+    "act_consistency": {
+      "unanimous": 15547,
+      "2of3": 2074,
+      "no_majority": 33
+    },
+    "zero_CAL_reviews": 333,
+    "sections": {
+      "Question": {
+        "n": 4995,
+        "acts": {
+          "ASM": 4445,
+          "CAL": 350,
+          "FLAG": 200
+        },
+        "CAL_rate": 0.07007007007007007
+      },
+      "Strength": {
+        "n": 5269,
+        "acts": {
+          "CAL": 1782,
+          "ASM": 3465,
+          "FLAG": 22
+        },
+        "CAL_rate": 0.33820459290187893
+      },
+      "Weakness": {
+        "n": 7390,
+        "acts": {
+          "CAL": 917,
+          "ASM": 6324,
+          "FLAG": 149
+        },
+        "CAL_rate": 0.12408660351826793
+      }
+    },
+    "comments_with_any_applicable_attribute_unresolved": 1266,
+    "nonflag_comments_with_all_attributes_resolved": 16017
+  },
+  "raw_output_quality": {
+    "qwen": {
+      "runs": {
+        "run_1": {
+          "expected": 17654,
+          "raw_rows": 17659,
+          "unique_rows": 17659,
+          "expected_rows_present": 17654,
+          "expected_rows_missing": 0,
+          "extra_unique_ids": 5,
+          "duplicate_rows": 0,
+          "duplicate_expected_ids": 0,
+          "duplicate_extra_ids": 0,
+          "invalid_act_expected_rows": 0,
+          "ASM_both_no_expected_rows": 110,
+          "attribute_issues_after_last_row_resolution": {
+            "claim_relevant": {
+              "applicable_rows": 14235,
+              "nonapplicable_rows": 3419,
+              "NA_on_applicable_act": 23,
+              "non_NA_on_nonapplicable_act": 15
+            },
+            "standard_relevant": {
+              "applicable_rows": 14235,
+              "nonapplicable_rows": 3419,
+              "NA_on_applicable_act": 43,
+              "non_NA_on_nonapplicable_act": 1
+            },
+            "grounded": {
+              "nonapplicable_rows": 14473,
+              "applicable_rows": 3181,
+              "non_NA_on_nonapplicable_act": 1
+            }
+          },
+          "expected_comments_with_any_raw_issue": 190
+        },
+        "run_2": {
+          "expected": 17654,
+          "raw_rows": 17658,
+          "unique_rows": 17658,
+          "expected_rows_present": 17653,
+          "expected_rows_missing": 1,
+          "extra_unique_ids": 5,
+          "duplicate_rows": 0,
+          "duplicate_expected_ids": 0,
+          "duplicate_extra_ids": 0,
+          "invalid_act_expected_rows": 0,
+          "ASM_both_no_expected_rows": 181,
+          "attribute_issues_after_last_row_resolution": {
+            "claim_relevant": {
+              "applicable_rows": 14242,
+              "nonapplicable_rows": 3411,
+              "NA_on_applicable_act": 19,
+              "non_NA_on_nonapplicable_act": 16
+            },
+            "standard_relevant": {
+              "applicable_rows": 14242,
+              "nonapplicable_rows": 3411,
+              "NA_on_applicable_act": 32,
+              "non_NA_on_nonapplicable_act": 16
+            },
+            "grounded": {
+              "nonapplicable_rows": 14504,
+              "applicable_rows": 3149,
+              "non_NA_on_nonapplicable_act": 8,
+              "NA_on_applicable_act": 2
+            }
+          },
+          "expected_comments_with_any_raw_issue": 259
+        },
+        "run_3": {
+          "expected": 17654,
+          "raw_rows": 17619,
+          "unique_rows": 17619,
+          "expected_rows_present": 17618,
+          "expected_rows_missing": 36,
+          "extra_unique_ids": 1,
+          "duplicate_rows": 0,
+          "duplicate_expected_ids": 0,
+          "duplicate_extra_ids": 0,
+          "invalid_act_expected_rows": 0,
+          "ASM_both_no_expected_rows": 200,
+          "attribute_issues_after_last_row_resolution": {
+            "claim_relevant": {
+              "applicable_rows": 14260,
+              "nonapplicable_rows": 3358,
+              "NA_on_applicable_act": 43,
+              "non_NA_on_nonapplicable_act": 21
+            },
+            "standard_relevant": {
+              "applicable_rows": 14260,
+              "nonapplicable_rows": 3358,
+              "NA_on_applicable_act": 103,
+              "non_NA_on_nonapplicable_act": 22
+            },
+            "grounded": {
+              "nonapplicable_rows": 14455,
+              "applicable_rows": 3163
+            }
+          },
+          "expected_comments_with_any_raw_issue": 398
+        }
+      },
+      "unique_expected_comments_with_any_raw_issue_across_runs": 793
+    },
+    "nemotron": {
+      "runs": {
+        "run_1": {
+          "expected": 17654,
+          "raw_rows": 17655,
+          "unique_rows": 17654,
+          "expected_rows_present": 17646,
+          "expected_rows_missing": 8,
+          "extra_unique_ids": 8,
+          "duplicate_rows": 1,
+          "duplicate_expected_ids": 1,
+          "duplicate_extra_ids": 0,
+          "invalid_act_expected_rows": 0,
+          "ASM_both_no_expected_rows": 1,
+          "attribute_issues_after_last_row_resolution": {
+            "claim_relevant": {
+              "applicable_rows": 13694,
+              "nonapplicable_rows": 3952,
+              "NA_on_applicable_act": 98
+            },
+            "standard_relevant": {
+              "applicable_rows": 13694,
+              "nonapplicable_rows": 3952,
+              "NA_on_applicable_act": 26
+            },
+            "grounded": {
+              "nonapplicable_rows": 14351,
+              "applicable_rows": 3295
+            }
+          },
+          "expected_comments_with_any_raw_issue": 134
+        },
+        "run_2": {
+          "expected": 17654,
+          "raw_rows": 17660,
+          "unique_rows": 17659,
+          "expected_rows_present": 17653,
+          "expected_rows_missing": 1,
+          "extra_unique_ids": 6,
+          "duplicate_rows": 1,
+          "duplicate_expected_ids": 1,
+          "duplicate_extra_ids": 0,
+          "invalid_act_expected_rows": 0,
+          "ASM_both_no_expected_rows": 4,
+          "attribute_issues_after_last_row_resolution": {
+            "claim_relevant": {
+              "applicable_rows": 13732,
+              "nonapplicable_rows": 3921,
+              "NA_on_applicable_act": 38
+            },
+            "standard_relevant": {
+              "applicable_rows": 13732,
+              "nonapplicable_rows": 3921,
+              "NA_on_applicable_act": 12
+            },
+            "grounded": {
+              "nonapplicable_rows": 14387,
+              "applicable_rows": 3266,
+              "non_NA_on_nonapplicable_act": 19
+            }
+          },
+          "expected_comments_with_any_raw_issue": 67
+        },
+        "run_3": {
+          "expected": 17654,
+          "raw_rows": 17607,
+          "unique_rows": 17607,
+          "expected_rows_present": 17597,
+          "expected_rows_missing": 57,
+          "extra_unique_ids": 10,
+          "duplicate_rows": 0,
+          "duplicate_expected_ids": 0,
+          "duplicate_extra_ids": 0,
+          "invalid_act_expected_rows": 0,
+          "ASM_both_no_expected_rows": 0,
+          "attribute_issues_after_last_row_resolution": {
+            "claim_relevant": {
+              "applicable_rows": 13764,
+              "nonapplicable_rows": 3833,
+              "NA_on_applicable_act": 88,
+              "non_NA_on_nonapplicable_act": 6
+            },
+            "standard_relevant": {
+              "applicable_rows": 13764,
+              "nonapplicable_rows": 3833,
+              "NA_on_applicable_act": 15
+            },
+            "grounded": {
+              "nonapplicable_rows": 14355,
+              "applicable_rows": 3242,
+              "non_NA_on_nonapplicable_act": 23
+            }
+          },
+          "expected_comments_with_any_raw_issue": 189
+        }
+      },
+      "unique_expected_comments_with_any_raw_issue_across_runs": 388
+    },
+    "gemma": {
+      "runs": {
+        "run_1": {
+          "expected": 17654,
+          "raw_rows": 17715,
+          "unique_rows": 17704,
+          "expected_rows_present": 17653,
+          "expected_rows_missing": 1,
+          "extra_unique_ids": 51,
+          "duplicate_rows": 11,
+          "duplicate_expected_ids": 6,
+          "duplicate_extra_ids": 0,
+          "invalid_act_expected_rows": 0,
+          "ASM_both_no_expected_rows": 100,
+          "attribute_issues_after_last_row_resolution": {
+            "claim_relevant": {
+              "applicable_rows": 14136,
+              "nonapplicable_rows": 3517,
+              "NA_on_applicable_act": 404,
+              "non_NA_on_nonapplicable_act": 6
+            },
+            "standard_relevant": {
+              "applicable_rows": 14136,
+              "nonapplicable_rows": 3517,
+              "NA_on_applicable_act": 212
+            },
+            "grounded": {
+              "nonapplicable_rows": 14548,
+              "applicable_rows": 3105,
+              "non_NA_on_nonapplicable_act": 14,
+              "NA_on_applicable_act": 3
+            }
+          },
+          "expected_comments_with_any_raw_issue": 736
+        },
+        "run_2": {
+          "expected": 17654,
+          "raw_rows": 17719,
+          "unique_rows": 17703,
+          "expected_rows_present": 17654,
+          "expected_rows_missing": 0,
+          "extra_unique_ids": 49,
+          "duplicate_rows": 16,
+          "duplicate_expected_ids": 5,
+          "duplicate_extra_ids": 0,
+          "invalid_act_expected_rows": 1,
+          "ASM_both_no_expected_rows": 66,
+          "attribute_issues_after_last_row_resolution": {
+            "claim_relevant": {
+              "applicable_rows": 14131,
+              "nonapplicable_rows": 3523,
+              "NA_on_applicable_act": 394,
+              "non_NA_on_nonapplicable_act": 31
+            },
+            "standard_relevant": {
+              "applicable_rows": 14131,
+              "nonapplicable_rows": 3523,
+              "NA_on_applicable_act": 224,
+              "non_NA_on_nonapplicable_act": 13
+            },
+            "grounded": {
+              "nonapplicable_rows": 14552,
+              "applicable_rows": 3102,
+              "non_NA_on_nonapplicable_act": 14,
+              "NA_on_applicable_act": 3
+            }
+          },
+          "expected_comments_with_any_raw_issue": 729
+        },
+        "run_3": {
+          "expected": 17654,
+          "raw_rows": 17723,
+          "unique_rows": 17705,
+          "expected_rows_present": 17653,
+          "expected_rows_missing": 1,
+          "extra_unique_ids": 52,
+          "duplicate_rows": 18,
+          "duplicate_expected_ids": 8,
+          "duplicate_extra_ids": 0,
+          "invalid_act_expected_rows": 0,
+          "ASM_both_no_expected_rows": 71,
+          "attribute_issues_after_last_row_resolution": {
+            "claim_relevant": {
+              "applicable_rows": 14154,
+              "nonapplicable_rows": 3499,
+              "NA_on_applicable_act": 373,
+              "non_NA_on_nonapplicable_act": 22
+            },
+            "standard_relevant": {
+              "applicable_rows": 14154,
+              "nonapplicable_rows": 3499,
+              "NA_on_applicable_act": 187,
+              "non_NA_on_nonapplicable_act": 15
+            },
+            "grounded": {
+              "nonapplicable_rows": 14565,
+              "applicable_rows": 3088,
+              "non_NA_on_nonapplicable_act": 20,
+              "NA_on_applicable_act": 3
+            }
+          },
+          "expected_comments_with_any_raw_issue": 684
+        }
+      },
+      "unique_expected_comments_with_any_raw_issue_across_runs": 1022
+    }
+  },
+  "model_attribute_coverage": {
+    "qwen": {
+      "claim_relevant": {
+        "applicable": 14300,
+        "resolved": 14156,
+        "coverage": 0.9899300699300699,
+        "distribution": {
+          "yes": 7133,
+          "no": 7023,
+          "unresolved": 144
+        },
+        "support_tiers": {
+          "2_of_3": 3672,
+          "3_of_3": 9753,
+          "2_of_2": 731,
+          "unresolved": 144
+        },
+        "unresolved_reasons": {
+          "tie": 138,
+          "insufficient_valid_votes": 6
+        }
+      },
+      "standard_relevant": {
+        "applicable": 14300,
+        "resolved": 14098,
+        "coverage": 0.9858741258741259,
+        "distribution": {
+          "no": 3624,
+          "yes": 10474,
+          "unresolved": 202
+        },
+        "support_tiers": {
+          "3_of_3": 9763,
+          "2_of_2": 760,
+          "2_of_3": 3575,
+          "unresolved": 202
+        },
+        "unresolved_reasons": {
+          "tie": 192,
+          "insufficient_valid_votes": 10
+        }
+      },
+      "grounded": {
+        "applicable": 3116,
+        "resolved": 3051,
+        "coverage": 0.9791399229781772,
+        "distribution": {
+          "yes": 2702,
+          "no": 349,
+          "unresolved": 65
+        },
+        "support_tiers": {
+          "3_of_3": 2200,
+          "2_of_3": 363,
+          "2_of_2": 488,
+          "unresolved": 65
+        },
+        "unresolved_reasons": {
+          "tie": 49,
+          "insufficient_valid_votes": 16
+        }
+      }
+    },
+    "nemotron": {
+      "claim_relevant": {
+        "applicable": 13856,
+        "resolved": 13504,
+        "coverage": 0.9745958429561201,
+        "distribution": {
+          "yes": 6572,
+          "no": 6932,
+          "unresolved": 352
+        },
+        "support_tiers": {
+          "2_of_3": 3962,
+          "2_of_2": 1141,
+          "3_of_3": 8401,
+          "unresolved": 352
+        },
+        "unresolved_reasons": {
+          "tie": 329,
+          "insufficient_valid_votes": 23
+        }
+      },
+      "standard_relevant": {
+        "applicable": 13856,
+        "resolved": 13527,
+        "coverage": 0.9762557736720554,
+        "distribution": {
+          "unresolved": 329,
+          "yes": 11029,
+          "no": 2498
+        },
+        "support_tiers": {
+          "unresolved": 329,
+          "2_of_2": 1006,
+          "3_of_3": 9142,
+          "2_of_3": 3379
+        },
+        "unresolved_reasons": {
+          "tie": 318,
+          "insufficient_valid_votes": 11
+        }
+      },
+      "grounded": {
+        "applicable": 3224,
+        "resolved": 3054,
+        "coverage": 0.9472704714640199,
+        "distribution": {
+          "unresolved": 170,
+          "no": 1534,
+          "yes": 1520
+        },
+        "support_tiers": {
+          "unresolved": 170,
+          "2_of_3": 755,
+          "3_of_3": 1721,
+          "2_of_2": 578
+        },
+        "unresolved_reasons": {
+          "tie": 147,
+          "insufficient_valid_votes": 23
+        }
+      }
+    },
+    "gemma": {
+      "claim_relevant": {
+        "applicable": 14143,
+        "resolved": 13736,
+        "coverage": 0.97122251290391,
+        "distribution": {
+          "no": 7456,
+          "yes": 6280,
+          "unresolved": 407
+        },
+        "support_tiers": {
+          "3_of_3": 12250,
+          "2_of_3": 1195,
+          "2_of_2": 291,
+          "unresolved": 407
+        },
+        "unresolved_reasons": {
+          "insufficient_valid_votes": 393,
+          "tie": 14
+        }
+      },
+      "standard_relevant": {
+        "applicable": 14143,
+        "resolved": 13912,
+        "coverage": 0.9836668316481652,
+        "distribution": {
+          "yes": 8983,
+          "no": 4929,
+          "unresolved": 231
+        },
+        "support_tiers": {
+          "3_of_3": 12349,
+          "2_of_3": 1355,
+          "2_of_2": 208,
+          "unresolved": 231
+        },
+        "unresolved_reasons": {
+          "insufficient_valid_votes": 216,
+          "tie": 15
+        }
+      },
+      "grounded": {
+        "applicable": 3100,
+        "resolved": 3084,
+        "coverage": 0.9948387096774194,
+        "distribution": {
+          "yes": 1815,
+          "no": 1269,
+          "unresolved": 16
+        },
+        "support_tiers": {
+          "3_of_3": 2679,
+          "2_of_2": 145,
+          "2_of_3": 260,
+          "unresolved": 16
+        },
+        "unresolved_reasons": {
+          "tie": 12,
+          "insufficient_valid_votes": 4
+        }
+      }
+    }
+  },
+  "ASM_joint_attribute_audit": {
+    "qwen": {
+      "ASM_comments": 14300,
+      "both_attributes_resolved": 14009,
+      "both_no": 147,
+      "both_no_rate_of_ASM": 0.010279720279720279,
+      "joint_distribution": {
+        "yes/no": 3469,
+        "yes/yes": 3542,
+        "no/yes": 6851,
+        "unresolved/unresolved": 55,
+        "yes/unresolved": 122,
+        "no/no": 147,
+        "no/unresolved": 25,
+        "unresolved/yes": 81,
+        "unresolved/no": 8
+      },
+      "note": "The raw guideline requires at least one yes for ASM. Independent attribute aggregation does not impose a post-hoc joint repair; both-no is audited separately from unresolved."
+    },
+    "nemotron": {
+      "ASM_comments": 13856,
+      "both_attributes_resolved": 13339,
+      "both_no": 1,
+      "both_no_rate_of_ASM": 7.217090069284065e-05,
+      "joint_distribution": {
+        "yes/unresolved": 164,
+        "yes/yes": 3911,
+        "no/yes": 6930,
+        "unresolved/yes": 188,
+        "yes/no": 2497,
+        "unresolved/unresolved": 164,
+        "no/unresolved": 1,
+        "no/no": 1
+      },
+      "note": "The raw guideline requires at least one yes for ASM. Independent attribute aggregation does not impose a post-hoc joint repair; both-no is audited separately from unresolved."
+    },
+    "gemma": {
+      "ASM_comments": 14143,
+      "both_attributes_resolved": 13515,
+      "both_no": 74,
+      "both_no_rate_of_ASM": 0.005232270381107262,
+      "joint_distribution": {
+        "no/yes": 7378,
+        "yes/no": 4853,
+        "yes/yes": 1210,
+        "unresolved/yes": 395,
+        "yes/unresolved": 217,
+        "no/no": 74,
+        "unresolved/no": 2,
+        "no/unresolved": 4,
+        "unresolved/unresolved": 10
+      },
+      "note": "The raw guideline requires at least one yes for ASM. Independent attribute aggregation does not impose a post-hoc joint repair; both-no is audited separately from unresolved."
+    },
+    "final": {
+      "ASM_comments": 14234,
+      "both_attributes_resolved": 13249,
+      "both_no": 44,
+      "both_no_rate_of_ASM": 0.0030911901081916537,
+      "joint_distribution": {
+        "yes/unresolved": 379,
+        "unresolved/unresolved": 263,
+        "yes/yes": 2948,
+        "no/yes": 7058,
+        "yes/no": 3199,
+        "unresolved/yes": 314,
+        "no/no": 44,
+        "no/unresolved": 18,
+        "unresolved/no": 11
+      },
+      "note": "The raw guideline requires at least one yes for ASM. Independent attribute aggregation does not impose a post-hoc joint repair; both-no is audited separately from unresolved."
+    }
+  },
+  "final_attribute_coverage": {
+    "claim_relevant": {
+      "applicable": 14234,
+      "resolved": 13646,
+      "coverage": 0.958690459463257,
+      "distribution": {
+        "yes": 6526,
+        "unresolved": 588,
+        "no": 7120
+      },
+      "support_tiers": {
+        "2_of_3": 3881,
+        "unresolved": 588,
+        "3_of_3": 8450,
+        "2_of_2": 1315
+      },
+      "unresolved_reasons": {
+        "tie": 419,
+        "insufficient_valid_votes": 169
+      }
+    },
+    "standard_relevant": {
+      "applicable": 14234,
+      "resolved": 13574,
+      "coverage": 0.9536321483771252,
+      "distribution": {
+        "unresolved": 660,
+        "yes": 10320,
+        "no": 3254
+      },
+      "support_tiers": {
+        "unresolved": 660,
+        "2_of_3": 3901,
+        "3_of_3": 8598,
+        "2_of_2": 1075
+      },
+      "unresolved_reasons": {
+        "tie": 467,
+        "insufficient_valid_votes": 193
+      }
+    },
+    "grounded": {
+      "applicable": 3049,
+      "resolved": 2768,
+      "coverage": 0.9078386356182355,
+      "distribution": {
+        "yes": 1874,
+        "no": 894,
+        "unresolved": 281
+      },
+      "support_tiers": {
+        "2_of_3": 1042,
+        "3_of_3": 1178,
+        "unresolved": 281,
+        "2_of_2": 548
+      },
+      "unresolved_reasons": {
+        "tie": 187,
+        "insufficient_valid_votes": 94
+      }
+    }
+  },
+  "intra": {
+    "qwen": {
+      "code": {
+        "n": 17617,
+        "kappa": 0.8274085225675082,
+        "agreement": 0.9455450227999471,
+        "chance_agreement": 0.6844862909215629,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17617,
+        "act_eligible": 17654,
+        "coverage_of_eligible": 0.9979041576979721,
+        "coverage_of_expected": 0.9979041576979721,
+        "conditioning": "all 3 acts valid",
+        "statistic": "fleiss"
+      },
+      "claim_relevant": {
+        "n": 13425,
+        "kappa": 0.6353065320927456,
+        "agreement": 0.8176536312849162,
+        "chance_agreement": 0.5000010014946128,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17617,
+        "act_eligible": 13506,
+        "coverage_of_eligible": 0.994002665482008,
+        "coverage_of_expected": 0.7604508893168687,
+        "conditioning": "all 3 acts = ASM; all values yes/no",
+        "statistic": "fleiss"
+      },
+      "standard_relevant": {
+        "n": 13338,
+        "kappa": 0.5375707891835488,
+        "agreement": 0.8213125406107862,
+        "chance_agreement": 0.6135895933699158,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17617,
+        "act_eligible": 13506,
+        "coverage_of_eligible": 0.9875610839626833,
+        "coverage_of_expected": 0.7555228276877761,
+        "conditioning": "all 3 acts = ASM; all values yes/no",
+        "statistic": "fleiss"
+      },
+      "grounded": {
+        "n": 2563,
+        "kappa": 0.5762236736582779,
+        "agreement": 0.9055793991416309,
+        "chance_agreement": 0.7771923654314026,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17617,
+        "act_eligible": 2565,
+        "coverage_of_eligible": 0.9992202729044835,
+        "coverage_of_expected": 0.1451795627053359,
+        "conditioning": "all 3 acts = CAL; all values yes/no",
+        "statistic": "fleiss"
+      }
+    },
+    "nemotron": {
+      "code": {
+        "n": 17589,
+        "kappa": 0.7652662146939972,
+        "agreement": 0.9159323061762087,
+        "chance_agreement": 0.6418594208149487,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17589,
+        "act_eligible": 17654,
+        "coverage_of_eligible": 0.9963181148748159,
+        "coverage_of_expected": 0.9963181148748159,
+        "conditioning": "all 3 acts valid",
+        "statistic": "fleiss"
+      },
+      "claim_relevant": {
+        "n": 12363,
+        "kappa": 0.5723982182490148,
+        "agreement": 0.7863517484968588,
+        "chance_agreement": 0.5003569661747582,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17589,
+        "act_eligible": 12569,
+        "coverage_of_eligible": 0.9836104702044713,
+        "coverage_of_expected": 0.7002945508100147,
+        "conditioning": "all 3 acts = ASM; all values yes/no",
+        "statistic": "fleiss"
+      },
+      "standard_relevant": {
+        "n": 12521,
+        "kappa": 0.4454476272289443,
+        "agreement": 0.8200889172856268,
+        "chance_agreement": 0.6755742260818914,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17589,
+        "act_eligible": 12569,
+        "coverage_of_eligible": 0.9961810804359933,
+        "coverage_of_expected": 0.7092443638835392,
+        "conditioning": "all 3 acts = ASM; all values yes/no",
+        "statistic": "fleiss"
+      },
+      "grounded": {
+        "n": 2476,
+        "kappa": 0.5930797715702063,
+        "agreement": 0.7967151319332256,
+        "chance_agreement": 0.5004306646263291,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17589,
+        "act_eligible": 2476,
+        "coverage_of_eligible": 1.0,
+        "coverage_of_expected": 0.14025150107624335,
+        "conditioning": "all 3 acts = CAL; all values yes/no",
+        "statistic": "fleiss"
+      }
+    },
+    "gemma": {
+      "code": {
+        "n": 17652,
+        "kappa": 0.9606739557114746,
+        "agreement": 0.9871402673917969,
+        "chance_agreement": 0.6729970471005319,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17653,
+        "act_eligible": 17654,
+        "coverage_of_eligible": 0.9998867112269174,
+        "coverage_of_expected": 0.9998867112269174,
+        "conditioning": "all 3 acts valid",
+        "statistic": "fleiss"
+      },
+      "claim_relevant": {
+        "n": 13445,
+        "kappa": 0.8807489386232286,
+        "agreement": 0.9407462501549523,
+        "chance_agreement": 0.5031176313153588,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17653,
+        "act_eligible": 13977,
+        "coverage_of_eligible": 0.9619374686985762,
+        "coverage_of_expected": 0.7615837770476945,
+        "conditioning": "all 3 acts = ASM; all values yes/no",
+        "statistic": "fleiss"
+      },
+      "standard_relevant": {
+        "n": 13704,
+        "kappa": 0.8559851656558534,
+        "agreement": 0.9340825063241875,
+        "chance_agreement": 0.5422867791640686,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17653,
+        "act_eligible": 13977,
+        "coverage_of_eligible": 0.9804679115690063,
+        "coverage_of_expected": 0.7762546731618897,
+        "conditioning": "all 3 acts = ASM; all values yes/no",
+        "statistic": "fleiss"
+      },
+      "grounded": {
+        "n": 2939,
+        "kappa": 0.8783094869996554,
+        "agreement": 0.9410230237042078,
+        "chance_agreement": 0.5153527186164035,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17653,
+        "act_eligible": 2942,
+        "coverage_of_eligible": 0.9989802855200544,
+        "coverage_of_expected": 0.16647785204486235,
+        "conditioning": "all 3 acts = CAL; all values yes/no",
+        "statistic": "fleiss"
+      }
+    }
+  },
+  "inter": {
+    "qwen-nemotron": {
+      "code": {
+        "n": 17654,
+        "kappa": 0.7538287669324034,
+        "agreement": 0.9183754389939957,
+        "chance_agreement": 0.6684236415893854,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17654,
+        "act_eligible": 17654,
+        "coverage_of_eligible": 1.0,
+        "coverage_of_expected": 1.0,
+        "conditioning": "all 2 acts valid",
+        "statistic": "cohen"
+      },
+      "claim_relevant": {
+        "n": 12995,
+        "kappa": 0.6099396489924844,
+        "agreement": 0.8049249711427472,
+        "chance_agreement": 0.4998850091956817,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17654,
+        "act_eligible": 13372,
+        "coverage_of_eligible": 0.9718067603948549,
+        "coverage_of_expected": 0.7360938031041124,
+        "conditioning": "all 2 acts = ASM; all values yes/no",
+        "statistic": "cohen"
+      },
+      "standard_relevant": {
+        "n": 12994,
+        "kappa": 0.4722960405404707,
+        "agreement": 0.8222256426042789,
+        "chance_agreement": 0.6631172569222403,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17654,
+        "act_eligible": 13372,
+        "coverage_of_eligible": 0.9717319772659289,
+        "coverage_of_expected": 0.7360371587175711,
+        "conditioning": "all 2 acts = ASM; all values yes/no",
+        "statistic": "cohen"
+      },
+      "grounded": {
+        "n": 2484,
+        "kappa": 0.2438114771362976,
+        "agreement": 0.6276167471819646,
+        "chance_agreement": 0.5075523608744921,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17654,
+        "act_eligible": 2610,
+        "coverage_of_eligible": 0.9517241379310345,
+        "coverage_of_expected": 0.1407046561685737,
+        "conditioning": "all 2 acts = CAL; all values yes/no",
+        "statistic": "cohen"
+      }
+    },
+    "qwen-gemma": {
+      "code": {
+        "n": 17654,
+        "kappa": 0.7729067778077928,
+        "agreement": 0.9273818964540614,
+        "chance_agreement": 0.680227781151143,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17654,
+        "act_eligible": 17654,
+        "coverage_of_eligible": 1.0,
+        "coverage_of_expected": 1.0,
+        "conditioning": "all 2 acts valid",
+        "statistic": "cohen"
+      },
+      "claim_relevant": {
+        "n": 13116,
+        "kappa": 0.5720455790002669,
+        "agreement": 0.7853766392192741,
+        "chance_agreement": 0.49849014229284083,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17654,
+        "act_eligible": 13596,
+        "coverage_of_eligible": 0.9646954986760812,
+        "coverage_of_expected": 0.742947773875609,
+        "conditioning": "all 2 acts = ASM; all values yes/no",
+        "statistic": "cohen"
+      },
+      "standard_relevant": {
+        "n": 13240,
+        "kappa": 0.4882668886929834,
+        "agreement": 0.7854229607250756,
+        "chance_agreement": 0.5806856454395268,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17654,
+        "act_eligible": 13596,
+        "coverage_of_eligible": 0.9738158281847602,
+        "coverage_of_expected": 0.7499716778067294,
+        "conditioning": "all 2 acts = ASM; all values yes/no",
+        "statistic": "cohen"
+      },
+      "grounded": {
+        "n": 2510,
+        "kappa": 0.3118946569772268,
+        "agreement": 0.7051792828685259,
+        "chance_agreement": 0.5715471182997095,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17654,
+        "act_eligible": 2554,
+        "coverage_of_eligible": 0.9827721221613156,
+        "coverage_of_expected": 0.14217741021864733,
+        "conditioning": "all 2 acts = CAL; all values yes/no",
+        "statistic": "cohen"
+      }
+    },
+    "nemotron-gemma": {
+      "code": {
+        "n": 17654,
+        "kappa": 0.7449017945671745,
+        "agreement": 0.9136739549110683,
+        "chance_agreement": 0.6615968154599042,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17654,
+        "act_eligible": 17654,
+        "coverage_of_eligible": 1.0,
+        "coverage_of_expected": 1.0,
+        "conditioning": "all 2 acts valid",
+        "statistic": "cohen"
+      },
+      "claim_relevant": {
+        "n": 12616,
+        "kappa": 0.5507013311486757,
+        "agreement": 0.7756024096385542,
+        "chance_agreement": 0.5005603044960271,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17654,
+        "act_eligible": 13263,
+        "coverage_of_eligible": 0.9512176732262686,
+        "coverage_of_expected": 0.7146255806049621,
+        "conditioning": "all 2 acts = ASM; all values yes/no",
+        "statistic": "cohen"
+      },
+      "standard_relevant": {
+        "n": 12805,
+        "kappa": 0.3895193320557567,
+        "agreement": 0.7565013666536509,
+        "chance_agreement": 0.601136209331057,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17654,
+        "act_eligible": 13263,
+        "coverage_of_eligible": 0.9654678428711453,
+        "coverage_of_expected": 0.7253313696612665,
+        "conditioning": "all 2 acts = ASM; all values yes/no",
+        "statistic": "cohen"
+      },
+      "grounded": {
+        "n": 2401,
+        "kappa": 0.49835474826821063,
+        "agreement": 0.7476051645147855,
+        "chance_agreement": 0.4968658935494911,
+        "reason": null,
+        "expected_comments": 17654,
+        "complete_rows": 17654,
+        "act_eligible": 2513,
+        "coverage_of_eligible": 0.9554317548746518,
+        "coverage_of_expected": 0.1360031720856463,
+        "conditioning": "all 2 acts = CAL; all values yes/no",
+        "statistic": "cohen"
+      }
+    }
+  },
+  "inter_three_model_fleiss": {
+    "code": {
+      "n": 17654,
+      "kappa": 0.7568745658488172,
+      "agreement": 0.9198104301197085,
+      "chance_agreement": 0.670172023917386,
+      "reason": null,
+      "expected_comments": 17654,
+      "complete_rows": 17654,
+      "act_eligible": 17654,
+      "coverage_of_eligible": 1.0,
+      "coverage_of_expected": 1.0,
+      "conditioning": "all 3 acts valid",
+      "statistic": "fleiss"
+    },
+    "claim_relevant": {
+      "n": 12331,
+      "kappa": 0.5797554386315978,
+      "agreement": 0.7901765198821398,
+      "chance_agreement": 0.5007110159031396,
+      "reason": null,
+      "expected_comments": 17654,
+      "complete_rows": 17654,
+      "act_eligible": 13010,
+      "coverage_of_eligible": 0.9478093774019984,
+      "coverage_of_expected": 0.6984819304406933,
+      "conditioning": "all 3 acts = ASM; all values yes/no",
+      "statistic": "fleiss"
+    },
+    "standard_relevant": {
+      "n": 12499,
+      "kappa": 0.44541285013073223,
+      "agreement": 0.7919300210683522,
+      "chance_agreement": 0.6248200504092172,
+      "reason": null,
+      "expected_comments": 17654,
+      "complete_rows": 17654,
+      "act_eligible": 13010,
+      "coverage_of_eligible": 0.9607225211375865,
+      "coverage_of_expected": 0.7079981873796307,
+      "conditioning": "all 3 acts = ASM; all values yes/no",
+      "statistic": "fleiss"
+    },
+    "grounded": {
+      "n": 2220,
+      "kappa": 0.3136315213694217,
+      "agreement": 0.6870870870870871,
+      "chance_agreement": 0.5441036081126172,
+      "reason": null,
+      "expected_comments": 17654,
+      "complete_rows": 17654,
+      "act_eligible": 2319,
+      "coverage_of_eligible": 0.9573091849935317,
+      "coverage_of_expected": 0.12575053812167214,
+      "conditioning": "all 3 acts = CAL; all values yes/no",
+      "statistic": "fleiss"
+    }
+  },
+  "matched_intra_inter_sensitivity": {
+    "qwen-nemotron": {
+      "code": {
+        "n": 17552,
+        "coverage_of_expected": 0.9942222725727881,
+        "conditioning": "all six raw ratings and both model labels valid; all acts applicable for attributes",
+        "intra_a": {
+          "n": 17552,
+          "kappa": 0.8274400083786233,
+          "agreement": 0.9456092373138862,
+          "chance_agreement": 0.6848008499823325,
+          "reason": null
+        },
+        "intra_b": {
+          "n": 17552,
+          "kappa": 0.7653398123281596,
+          "agreement": 0.915945001519295,
+          "chance_agreement": 0.6418011963825268,
+          "reason": null
+        },
+        "inter": {
+          "n": 17552,
+          "kappa": 0.7539326798717805,
+          "agreement": 0.9184708295350957,
+          "chance_agreement": 0.6686712789718624,
+          "reason": null
+        }
+      },
+      "claim_relevant": {
+        "n": 11762,
+        "coverage_of_expected": 0.6662512744986971,
+        "conditioning": "all six raw ratings and both model labels valid; all acts applicable for attributes",
+        "intra_a": {
+          "n": 11762,
+          "kappa": 0.6437106715704061,
+          "agreement": 0.8218556934761662,
+          "chance_agreement": 0.5000010039339788,
+          "reason": null
+        },
+        "intra_b": {
+          "n": 11762,
+          "kappa": 0.5710235547055866,
+          "agreement": 0.7858074023692115,
+          "chance_agreement": 0.5006891404403693,
+          "reason": null
+        },
+        "inter": {
+          "n": 11762,
+          "kappa": 0.6051906495658427,
+          "agreement": 0.802584594456725,
+          "chance_agreement": 0.4999728214993274,
+          "reason": null
+        }
+      },
+      "standard_relevant": {
+        "n": 11858,
+        "coverage_of_expected": 0.6716891356066613,
+        "conditioning": "all six raw ratings and both model labels valid; all acts applicable for attributes",
+        "intra_a": {
+          "n": 11858,
+          "kappa": 0.5450145049441804,
+          "agreement": 0.8301568561308821,
+          "chance_agreement": 0.6267064648988847,
+          "reason": null
+        },
+        "intra_b": {
+          "n": 11858,
+          "kappa": 0.43754532052748124,
+          "agreement": 0.8238601225614213,
+          "chance_agreement": 0.6868372086373853,
+          "reason": null
+        },
+        "inter": {
+          "n": 11858,
+          "kappa": 0.4628206938136417,
+          "agreement": 0.8253499747006241,
+          "chance_agreement": 0.674875738346506,
+          "reason": null
+        }
+      },
+      "grounded": {
+        "n": 2071,
+        "coverage_of_expected": 0.11731052452701937,
+        "conditioning": "all six raw ratings and both model labels valid; all acts applicable for attributes",
+        "intra_a": {
+          "n": 2071,
+          "kappa": 0.5665777219693401,
+          "agreement": 0.8995654273297924,
+          "chance_agreement": 0.7682754723025498,
+          "reason": null
+        },
+        "intra_b": {
+          "n": 2071,
+          "kappa": 0.584734947077704,
+          "agreement": 0.7923708353452439,
+          "chance_agreement": 0.5000080955678023,
+          "reason": null
+        },
+        "inter": {
+          "n": 2071,
+          "kappa": 0.22355123659354817,
+          "agreement": 0.6093674553355867,
+          "chance_agreement": 0.4968984908281362,
+          "reason": null
+        }
+      }
+    },
+    "qwen-gemma": {
+      "code": {
+        "n": 17615,
+        "coverage_of_expected": 0.9977908689248896,
+        "conditioning": "all six raw ratings and both model labels valid; all acts applicable for attributes",
+        "intra_a": {
+          "n": 17615,
+          "kappa": 0.8275077215554681,
+          "agreement": 0.9455766865360961,
+          "chance_agreement": 0.6844884075120802,
+          "reason": null
+        },
+        "intra_b": {
+          "n": 17615,
+          "kappa": 0.9607070610386215,
+          "agreement": 0.9871511022802536,
+          "chance_agreement": 0.6729972850242705,
+          "reason": null
+        },
+        "inter": {
+          "n": 17615,
+          "kappa": 0.7730959652443675,
+          "agreement": 0.9274481975588986,
+          "chance_agreement": 0.6802533612095657,
+          "reason": null
+        }
+      },
+      "claim_relevant": {
+        "n": 12439,
+        "coverage_of_expected": 0.7045995241871531,
+        "conditioning": "all six raw ratings and both model labels valid; all acts applicable for attributes",
+        "intra_a": {
+          "n": 12439,
+          "kappa": 0.6361466113225218,
+          "agreement": 0.818152584612911,
+          "chance_agreement": 0.5002178870779195,
+          "reason": null
+        },
+        "intra_b": {
+          "n": 12439,
+          "kappa": 0.879083701497563,
+          "agreement": 0.9402417128922474,
+          "chance_agreement": 0.505787988485703,
+          "reason": null
+        },
+        "inter": {
+          "n": 12439,
+          "kappa": 0.5709741014342494,
+          "agreement": 0.7849505587265857,
+          "chance_agreement": 0.4987495114110069,
+          "reason": null
+        }
+      },
+      "standard_relevant": {
+        "n": 12617,
+        "coverage_of_expected": 0.7146822249915034,
+        "conditioning": "all six raw ratings and both model labels valid; all acts applicable for attributes",
+        "intra_a": {
+          "n": 12617,
+          "kappa": 0.5374363590933828,
+          "agreement": 0.8246809859713086,
+          "chance_agreement": 0.6209840149021029,
+          "reason": null
+        },
+        "intra_b": {
+          "n": 12617,
+          "kappa": 0.8520498546691733,
+          "agreement": 0.9342157406673536,
+          "chance_agreement": 0.5553619823383864,
+          "reason": null
+        },
+        "inter": {
+          "n": 12617,
+          "kappa": 0.477665860238045,
+          "agreement": 0.7848141396528493,
+          "chance_agreement": 0.5880302588584042,
+          "reason": null
+        }
+      },
+      "grounded": {
+        "n": 2230,
+        "coverage_of_expected": 0.12631698198708508,
+        "conditioning": "all six raw ratings and both model labels valid; all acts applicable for attributes",
+        "intra_a": {
+          "n": 2230,
+          "kappa": 0.5753634803569193,
+          "agreement": 0.900747384155456,
+          "chance_agreement": 0.7662645315387175,
+          "reason": null
+        },
+        "intra_b": {
+          "n": 2230,
+          "kappa": 0.8809114909799797,
+          "agreement": 0.9423019431988042,
+          "chance_agreement": 0.5155027359399054,
+          "reason": null
+        },
+        "inter": {
+          "n": 2230,
+          "kappa": 0.2947957398285407,
+          "agreement": 0.6928251121076233,
+          "chance_agreement": 0.564417140903698,
+          "reason": null
+        }
+      }
+    },
+    "nemotron-gemma": {
+      "code": {
+        "n": 17587,
+        "coverage_of_expected": 0.9962048261017333,
+        "conditioning": "all six raw ratings and both model labels valid; all acts applicable for attributes",
+        "intra_a": {
+          "n": 17587,
+          "kappa": 0.7653288481973741,
+          "agreement": 0.9159606527548758,
+          "chance_agreement": 0.6418846262117173,
+          "reason": null
+        },
+        "intra_b": {
+          "n": 17587,
+          "kappa": 0.9606080720067178,
+          "agreement": 0.9871306457421202,
+          "chance_agreement": 0.6732997110455082,
+          "reason": null
+        },
+        "inter": {
+          "n": 17587,
+          "kappa": 0.7449882863415372,
+          "agreement": 0.9137431057030762,
+          "chance_agreement": 0.6617532070999385,
+          "reason": null
+        }
+      },
+      "claim_relevant": {
+        "n": 11550,
+        "coverage_of_expected": 0.6542426645519429,
+        "conditioning": "all six raw ratings and both model labels valid; all acts applicable for attributes",
+        "intra_a": {
+          "n": 11550,
+          "kappa": 0.5709996276015528,
+          "agreement": 0.7855122655122655,
+          "chance_agreement": 0.5000290249433107,
+          "reason": null
+        },
+        "intra_b": {
+          "n": 11550,
+          "kappa": 0.8826666666666666,
+          "agreement": 0.9418181818181818,
+          "chance_agreement": 0.5041322314049586,
+          "reason": null
+        },
+        "inter": {
+          "n": 11550,
+          "kappa": 0.5535077910791583,
+          "agreement": 0.7767099567099567,
+          "chance_agreement": 0.499901591049643,
+          "reason": null
+        }
+      },
+      "standard_relevant": {
+        "n": 11939,
+        "coverage_of_expected": 0.6762773309165062,
+        "conditioning": "all six raw ratings and both model labels valid; all acts applicable for attributes",
+        "intra_a": {
+          "n": 11939,
+          "kappa": 0.44806442937907454,
+          "agreement": 0.8222631711198592,
+          "chance_agreement": 0.6779754044839192,
+          "reason": null
+        },
+        "intra_b": {
+          "n": 11939,
+          "kappa": 0.8566876753846714,
+          "agreement": 0.9359522014685764,
+          "chance_agreement": 0.5530893891831191,
+          "reason": null
+        },
+        "inter": {
+          "n": 11939,
+          "kappa": 0.38784431809354136,
+          "agreement": 0.7583549711031075,
+          "chance_agreement": 0.6052555974906111,
+          "reason": null
+        }
+      },
+      "grounded": {
+        "n": 2107,
+        "coverage_of_expected": 0.11934972244250595,
+        "conditioning": "all six raw ratings and both model labels valid; all acts applicable for attributes",
+        "intra_a": {
+          "n": 2107,
+          "kappa": 0.5819913462833352,
+          "agreement": 0.7914886884986553,
+          "chance_agreement": 0.5011794381590049,
+          "reason": null
+        },
+        "intra_b": {
+          "n": 2107,
+          "kappa": 0.879921929736763,
+          "agreement": 0.9411485524442335,
+          "chance_agreement": 0.5098901287574702,
+          "reason": null
+        },
+        "inter": {
+          "n": 2107,
+          "kappa": 0.49209547240000767,
+          "agreement": 0.7441860465116279,
+          "chance_agreement": 0.4963345676456695,
+          "reason": null
+        }
+      }
+    }
+  },
+  "mean_inter_kappa": {
+    "code": 0.7572124464357902,
+    "claim_relevant": 0.5775621863804756,
+    "standard_relevant": 0.4500274204297369,
+    "grounded": 0.35135362746057835
+  }
+}

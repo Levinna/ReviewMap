@@ -1,0 +1,30 @@
+{
+  "condition": "original_score_confidence_provided",
+  "comments": [
+    "Data/main/corpus/main/segmented_comments.jsonl",
+    "Data/main/corpus/batch2/segmented_comments.jsonl"
+  ],
+  "models": [
+    {
+      "name": "qwen",
+      "dirs": [
+        "Data/main/runs/qwen/main",
+        "Data/main/runs/qwen/batch2"
+      ]
+    },
+    {
+      "name": "nemotron",
+      "dirs": [
+        "Data/main/runs/nemotron/main",
+        "Data/main/runs/nemotron/batch2"
+      ]
+    },
+    {
+      "name": "gemma",
+      "dirs": [
+        "Data/main/runs/gemma/main",
+        "Data/main/runs/gemma/batch2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Client for new inference runs. Server dependencies are listed in docs/STUDY_REPRODUCTION.md.
+openai==2.30.0
+tqdm==4.67.1

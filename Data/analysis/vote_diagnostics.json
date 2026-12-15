@@ -1,0 +1,67 @@
+{
+  "description": "Post-hoc descriptive dev comparison against the five-human mode.",
+  "n": 470,
+  "papers": 12,
+  "input_sha256": {
+    "labels.jsonl": "a1e025827f9cfdb0b6ada1c5a5bc87cbc00d46d8e892f43666ce2355537bd03a",
+    "protocol.json": "65db01b45d60de9b1e8dbd5364356b5481fe34e132ec202e5c3822e2d4402815"
+  },
+  "results": {
+    "Open-weight panel": {
+      "unanimous": {
+        "n": 401,
+        "matches": 384,
+        "three_way_ties": 0,
+        "human_contested": 75,
+        "reference_counts": {
+          "ASM": 362,
+          "CAL": 36,
+          "FLAG": 3
+        },
+        "mismatches": 17,
+        "agreement_percent": 95.76059850374065
+      },
+      "nonunanimous": {
+        "n": 69,
+        "matches": 39,
+        "three_way_ties": 2,
+        "human_contested": 43,
+        "reference_counts": {
+          "ASM": 44,
+          "CAL": 15,
+          "FLAG": 10
+        },
+        "mismatches": 30,
+        "agreement_percent": 56.52173913043478
+      }
+    },
+    "Frontier panel": {
+      "unanimous": {
+        "n": 430,
+        "matches": 407,
+        "three_way_ties": 0,
+        "human_contested": 92,
+        "reference_counts": {
+          "ASM": 380,
+          "CAL": 45,
+          "FLAG": 5
+        },
+        "mismatches": 23,
+        "agreement_percent": 94.65116279069767
+      },
+      "nonunanimous": {
+        "n": 40,
+        "matches": 23,
+        "three_way_ties": 1,
+        "human_contested": 26,
+        "reference_counts": {
+          "ASM": 26,
+          "CAL": 6,
+          "FLAG": 8
+        },
+        "mismatches": 17,
+        "agreement_percent": 57.5
+      }
+    }
+  }
+}

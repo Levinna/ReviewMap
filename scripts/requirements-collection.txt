@@ -1,0 +1,2 @@
+# Dependency for optional authenticated collection (--authenticate).
+openreview-py==2.2.0

@@ -1,0 +1,57 @@
+{
+  "notes": [
+    {
+      "id": "Demo2024",
+      "forum": "Demo2024",
+      "number": 1,
+      "invitations": [
+        "ICLR.cc/2024/Conference/-/Submission"
+      ],
+      "readers": [
+        "everyone"
+      ],
+      "content": {
+        "title": {
+          "value": "A small example of dataset deduplication"
+        },
+        "abstract": {
+          "value": "Our method removes repeated examples from the training set. It improves held-out accuracy by two percentage points."
+        },
+        "keywords": {
+          "value": [
+            "evaluation"
+          ]
+        }
+      },
+      "details": {
+        "directReplies": [
+          {
+            "id": "DemoRev1",
+            "forum": "Demo2024",
+            "replyto": "Demo2024",
+            "readers": [
+              "everyone"
+            ],
+            "invitations": [
+              "ICLR.cc/2024/Conference/Submission1/-/Official_Review"
+            ],
+            "content": {
+              "strengths": {
+                "value": "The held-out experiment supports the reported accuracy improvement."
+              },
+              "weaknesses": {
+                "value": "The improvement is too small to change how practitioners build datasets."
+              },
+              "rating": {
+                "value": "6: marginally above the acceptance threshold"
+              },
+              "confidence": {
+                "value": "3: fairly confident"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,3073 @@
+{
+  "human_reference": {
+    "n": 470,
+    "papers": 12,
+    "total_human_labels": 2350,
+    "all_five_keysets_equal_expected": true,
+    "distribution": {
+      "ASM": 406,
+      "CAL": 51,
+      "FLAG": 13
+    },
+    "no_strict_majority": 1,
+    "unanimous_n": 352,
+    "contested_n": 118,
+    "per_human_distribution": {
+      "H1": {
+        "ASM": 381,
+        "CAL": 75,
+        "FLAG": 14
+      },
+      "H2": {
+        "ASM": 355,
+        "CAL": 103,
+        "FLAG": 12
+      },
+      "H3": {
+        "ASM": 417,
+        "CAL": 39,
+        "FLAG": 14
+      },
+      "H4": {
+        "ASM": 421,
+        "CAL": 44,
+        "FLAG": 5
+      },
+      "H5": {
+        "ASM": 417,
+        "CAL": 37,
+        "FLAG": 16
+      }
+    }
+  },
+  "human_agreement": {
+    "fleiss_kappa": 0.5511271619912493,
+    "fleiss_observed_agreement": 0.8808510638297873,
+    "fleiss_chance_agreement": 0.734559710276143,
+    "pairwise_cohen_mean": 0.5545875675392186,
+    "pairwise_cohen_min": 0.46763091400191686,
+    "pairwise_cohen_max": 0.6493980862228625,
+    "pairwise_raw_mean": 0.8808510638297872,
+    "four_or_more_agree_n": 428,
+    "contested_ASM_CAL_only_n": 102,
+    "pairwise": {
+      "H1/H2": {
+        "n": 470,
+        "correct": 412,
+        "kappa": 0.6493980862228625,
+        "raw_agreement": 0.8765957446808511,
+        "chance_agreement": 0.6480217292892712,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 340,
+            "CAL": 41,
+            "FLAG": 0
+          },
+          "CAL": {
+            "ASM": 13,
+            "CAL": 61,
+            "FLAG": 1
+          },
+          "FLAG": {
+            "ASM": 2,
+            "CAL": 1,
+            "FLAG": 11
+          }
+        },
+        "reference_distribution": {
+          "ASM": 381,
+          "CAL": 75,
+          "FLAG": 14
+        },
+        "predicted_distribution": {
+          "ASM": 355,
+          "CAL": 103,
+          "FLAG": 12
+        },
+        "per_class": {
+          "ASM": {
+            "support": 381,
+            "predicted": 355,
+            "tp": 340,
+            "fp": 15,
+            "fn": 41,
+            "precision": 0.9577464788732394,
+            "recall": 0.8923884514435696,
+            "f1": 0.9239130434782609
+          },
+          "CAL": {
+            "support": 75,
+            "predicted": 103,
+            "tp": 61,
+            "fp": 42,
+            "fn": 14,
+            "precision": 0.5922330097087378,
+            "recall": 0.8133333333333334,
+            "f1": 0.6853932584269663
+          },
+          "FLAG": {
+            "support": 14,
+            "predicted": 12,
+            "tp": 11,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.9166666666666666,
+            "recall": 0.7857142857142857,
+            "f1": 0.8461538461538461
+          }
+        },
+        "macro_f1": 0.8184867160196911,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 41,
+          "human_CAL_model_ASM": 13,
+          "CAL_false_positives_vs_reference": 42,
+          "CAL_false_negatives_vs_reference": 14,
+          "net_CAL_count_difference": 28
+        }
+      },
+      "H1/H3": {
+        "n": 470,
+        "correct": 420,
+        "kappa": 0.6010322230144984,
+        "raw_agreement": 0.8936170212765957,
+        "chance_agreement": 0.7333544590312359,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 375,
+            "CAL": 4,
+            "FLAG": 2
+          },
+          "CAL": {
+            "ASM": 40,
+            "CAL": 34,
+            "FLAG": 1
+          },
+          "FLAG": {
+            "ASM": 2,
+            "CAL": 1,
+            "FLAG": 11
+          }
+        },
+        "reference_distribution": {
+          "ASM": 381,
+          "CAL": 75,
+          "FLAG": 14
+        },
+        "predicted_distribution": {
+          "ASM": 417,
+          "CAL": 39,
+          "FLAG": 14
+        },
+        "per_class": {
+          "ASM": {
+            "support": 381,
+            "predicted": 417,
+            "tp": 375,
+            "fp": 42,
+            "fn": 6,
+            "precision": 0.8992805755395683,
+            "recall": 0.984251968503937,
+            "f1": 0.9398496240601504
+          },
+          "CAL": {
+            "support": 75,
+            "predicted": 39,
+            "tp": 34,
+            "fp": 5,
+            "fn": 41,
+            "precision": 0.8717948717948718,
+            "recall": 0.4533333333333333,
+            "f1": 0.5964912280701754
+          },
+          "FLAG": {
+            "support": 14,
+            "predicted": 14,
+            "tp": 11,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.7857142857142857,
+            "recall": 0.7857142857142857,
+            "f1": 0.7857142857142857
+          }
+        },
+        "macro_f1": 0.7740183792815372,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 4,
+          "human_CAL_model_ASM": 40,
+          "CAL_false_positives_vs_reference": 5,
+          "CAL_false_negatives_vs_reference": 41,
+          "net_CAL_count_difference": -36
+        }
+      },
+      "H1/H4": {
+        "n": 470,
+        "correct": 417,
+        "kappa": 0.5639692625461674,
+        "raw_agreement": 0.8872340425531915,
+        "chance_agreement": 0.7413807152557719,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 375,
+            "CAL": 6,
+            "FLAG": 0
+          },
+          "CAL": {
+            "ASM": 38,
+            "CAL": 37,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 8,
+            "CAL": 1,
+            "FLAG": 5
+          }
+        },
+        "reference_distribution": {
+          "ASM": 381,
+          "CAL": 75,
+          "FLAG": 14
+        },
+        "predicted_distribution": {
+          "ASM": 421,
+          "CAL": 44,
+          "FLAG": 5
+        },
+        "per_class": {
+          "ASM": {
+            "support": 381,
+            "predicted": 421,
+            "tp": 375,
+            "fp": 46,
+            "fn": 6,
+            "precision": 0.8907363420427553,
+            "recall": 0.984251968503937,
+            "f1": 0.9351620947630923
+          },
+          "CAL": {
+            "support": 75,
+            "predicted": 44,
+            "tp": 37,
+            "fp": 7,
+            "fn": 38,
+            "precision": 0.8409090909090909,
+            "recall": 0.49333333333333335,
+            "f1": 0.6218487394957983
+          },
+          "FLAG": {
+            "support": 14,
+            "predicted": 5,
+            "tp": 5,
+            "fp": 0,
+            "fn": 9,
+            "precision": 1.0,
+            "recall": 0.35714285714285715,
+            "f1": 0.5263157894736842
+          }
+        },
+        "macro_f1": 0.6944422079108583,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 6,
+          "human_CAL_model_ASM": 38,
+          "CAL_false_positives_vs_reference": 7,
+          "CAL_false_negatives_vs_reference": 38,
+          "net_CAL_count_difference": -31
+        }
+      },
+      "H1/H5": {
+        "n": 470,
+        "correct": 413,
+        "kappa": 0.5461168338303063,
+        "raw_agreement": 0.8787234042553191,
+        "chance_agreement": 0.7328021729289271,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 371,
+            "CAL": 8,
+            "FLAG": 2
+          },
+          "CAL": {
+            "ASM": 45,
+            "CAL": 29,
+            "FLAG": 1
+          },
+          "FLAG": {
+            "ASM": 1,
+            "CAL": 0,
+            "FLAG": 13
+          }
+        },
+        "reference_distribution": {
+          "ASM": 381,
+          "CAL": 75,
+          "FLAG": 14
+        },
+        "predicted_distribution": {
+          "ASM": 417,
+          "CAL": 37,
+          "FLAG": 16
+        },
+        "per_class": {
+          "ASM": {
+            "support": 381,
+            "predicted": 417,
+            "tp": 371,
+            "fp": 46,
+            "fn": 10,
+            "precision": 0.8896882494004796,
+            "recall": 0.973753280839895,
+            "f1": 0.9298245614035088
+          },
+          "CAL": {
+            "support": 75,
+            "predicted": 37,
+            "tp": 29,
+            "fp": 8,
+            "fn": 46,
+            "precision": 0.7837837837837838,
+            "recall": 0.38666666666666666,
+            "f1": 0.5178571428571429
+          },
+          "FLAG": {
+            "support": 14,
+            "predicted": 16,
+            "tp": 13,
+            "fp": 3,
+            "fn": 1,
+            "precision": 0.8125,
+            "recall": 0.9285714285714286,
+            "f1": 0.8666666666666667
+          }
+        },
+        "macro_f1": 0.7714494569757728,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 8,
+          "human_CAL_model_ASM": 45,
+          "CAL_false_positives_vs_reference": 8,
+          "CAL_false_negatives_vs_reference": 46,
+          "net_CAL_count_difference": -38
+        }
+      },
+      "H2/H3": {
+        "n": 470,
+        "correct": 401,
+        "kappa": 0.5278101339545718,
+        "raw_agreement": 0.8531914893617021,
+        "chance_agreement": 0.68909008601177,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 352,
+            "CAL": 1,
+            "FLAG": 2
+          },
+          "CAL": {
+            "ASM": 64,
+            "CAL": 38,
+            "FLAG": 1
+          },
+          "FLAG": {
+            "ASM": 1,
+            "CAL": 0,
+            "FLAG": 11
+          }
+        },
+        "reference_distribution": {
+          "ASM": 355,
+          "CAL": 103,
+          "FLAG": 12
+        },
+        "predicted_distribution": {
+          "ASM": 417,
+          "CAL": 39,
+          "FLAG": 14
+        },
+        "per_class": {
+          "ASM": {
+            "support": 355,
+            "predicted": 417,
+            "tp": 352,
+            "fp": 65,
+            "fn": 3,
+            "precision": 0.8441247002398081,
+            "recall": 0.9915492957746479,
+            "f1": 0.9119170984455959
+          },
+          "CAL": {
+            "support": 103,
+            "predicted": 39,
+            "tp": 38,
+            "fp": 1,
+            "fn": 65,
+            "precision": 0.9743589743589743,
+            "recall": 0.36893203883495146,
+            "f1": 0.5352112676056338
+          },
+          "FLAG": {
+            "support": 12,
+            "predicted": 14,
+            "tp": 11,
+            "fp": 3,
+            "fn": 1,
+            "precision": 0.7857142857142857,
+            "recall": 0.9166666666666666,
+            "f1": 0.8461538461538461
+          }
+        },
+        "macro_f1": 0.7644274040683586,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 1,
+          "human_CAL_model_ASM": 64,
+          "CAL_false_positives_vs_reference": 1,
+          "CAL_false_negatives_vs_reference": 65,
+          "net_CAL_count_difference": -64
+        }
+      },
+      "H2/H4": {
+        "n": 470,
+        "correct": 396,
+        "kappa": 0.47975408732592406,
+        "raw_agreement": 0.8425531914893617,
+        "chance_agreement": 0.6973607967406066,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 351,
+            "CAL": 3,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 62,
+            "CAL": 41,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 8,
+            "CAL": 0,
+            "FLAG": 4
+          }
+        },
+        "reference_distribution": {
+          "ASM": 355,
+          "CAL": 103,
+          "FLAG": 12
+        },
+        "predicted_distribution": {
+          "ASM": 421,
+          "CAL": 44,
+          "FLAG": 5
+        },
+        "per_class": {
+          "ASM": {
+            "support": 355,
+            "predicted": 421,
+            "tp": 351,
+            "fp": 70,
+            "fn": 4,
+            "precision": 0.833729216152019,
+            "recall": 0.9887323943661972,
+            "f1": 0.904639175257732
+          },
+          "CAL": {
+            "support": 103,
+            "predicted": 44,
+            "tp": 41,
+            "fp": 3,
+            "fn": 62,
+            "precision": 0.9318181818181818,
+            "recall": 0.39805825242718446,
+            "f1": 0.5578231292517006
+          },
+          "FLAG": {
+            "support": 12,
+            "predicted": 5,
+            "tp": 4,
+            "fp": 1,
+            "fn": 8,
+            "precision": 0.8,
+            "recall": 0.3333333333333333,
+            "f1": 0.47058823529411764
+          }
+        },
+        "macro_f1": 0.6443501799345167,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 3,
+          "human_CAL_model_ASM": 62,
+          "CAL_false_positives_vs_reference": 3,
+          "CAL_false_negatives_vs_reference": 62,
+          "net_CAL_count_difference": -59
+        }
+      },
+      "H2/H5": {
+        "n": 470,
+        "correct": 392,
+        "kappa": 0.46763091400191686,
+        "raw_agreement": 0.8340425531914893,
+        "chance_agreement": 0.6882661837935717,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 347,
+            "CAL": 4,
+            "FLAG": 4
+          },
+          "CAL": {
+            "ASM": 70,
+            "CAL": 33,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 0,
+            "CAL": 0,
+            "FLAG": 12
+          }
+        },
+        "reference_distribution": {
+          "ASM": 355,
+          "CAL": 103,
+          "FLAG": 12
+        },
+        "predicted_distribution": {
+          "ASM": 417,
+          "CAL": 37,
+          "FLAG": 16
+        },
+        "per_class": {
+          "ASM": {
+            "support": 355,
+            "predicted": 417,
+            "tp": 347,
+            "fp": 70,
+            "fn": 8,
+            "precision": 0.8321342925659473,
+            "recall": 0.9774647887323944,
+            "f1": 0.8989637305699482
+          },
+          "CAL": {
+            "support": 103,
+            "predicted": 37,
+            "tp": 33,
+            "fp": 4,
+            "fn": 70,
+            "precision": 0.8918918918918919,
+            "recall": 0.32038834951456313,
+            "f1": 0.4714285714285714
+          },
+          "FLAG": {
+            "support": 12,
+            "predicted": 16,
+            "tp": 12,
+            "fp": 4,
+            "fn": 0,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571
+          }
+        },
+        "macro_f1": 0.7425117197137922,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 4,
+          "human_CAL_model_ASM": 70,
+          "CAL_false_positives_vs_reference": 4,
+          "CAL_false_negatives_vs_reference": 70,
+          "net_CAL_count_difference": -66
+        }
+      },
+      "H3/H4": {
+        "n": 470,
+        "correct": 432,
+        "kappa": 0.5899625777716554,
+        "raw_agreement": 0.9191489361702128,
+        "chance_agreement": 0.8028202806699865,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 400,
+            "CAL": 16,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 11,
+            "CAL": 28,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 10,
+            "CAL": 0,
+            "FLAG": 4
+          }
+        },
+        "reference_distribution": {
+          "ASM": 417,
+          "CAL": 39,
+          "FLAG": 14
+        },
+        "predicted_distribution": {
+          "ASM": 421,
+          "CAL": 44,
+          "FLAG": 5
+        },
+        "per_class": {
+          "ASM": {
+            "support": 417,
+            "predicted": 421,
+            "tp": 400,
+            "fp": 21,
+            "fn": 17,
+            "precision": 0.9501187648456056,
+            "recall": 0.9592326139088729,
+            "f1": 0.954653937947494
+          },
+          "CAL": {
+            "support": 39,
+            "predicted": 44,
+            "tp": 28,
+            "fp": 16,
+            "fn": 11,
+            "precision": 0.6363636363636364,
+            "recall": 0.717948717948718,
+            "f1": 0.6746987951807228
+          },
+          "FLAG": {
+            "support": 14,
+            "predicted": 5,
+            "tp": 4,
+            "fp": 1,
+            "fn": 10,
+            "precision": 0.8,
+            "recall": 0.2857142857142857,
+            "f1": 0.42105263157894735
+          }
+        },
+        "macro_f1": 0.6834684549023881,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 16,
+          "human_CAL_model_ASM": 11,
+          "CAL_false_positives_vs_reference": 16,
+          "CAL_false_negatives_vs_reference": 11,
+          "net_CAL_count_difference": 5
+        }
+      },
+      "H3/H5": {
+        "n": 470,
+        "correct": 435,
+        "kappa": 0.637217713479181,
+        "raw_agreement": 0.925531914893617,
+        "chance_agreement": 0.7947306473517429,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 400,
+            "CAL": 13,
+            "FLAG": 4
+          },
+          "CAL": {
+            "ASM": 16,
+            "CAL": 23,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 1,
+            "CAL": 1,
+            "FLAG": 12
+          }
+        },
+        "reference_distribution": {
+          "ASM": 417,
+          "CAL": 39,
+          "FLAG": 14
+        },
+        "predicted_distribution": {
+          "ASM": 417,
+          "CAL": 37,
+          "FLAG": 16
+        },
+        "per_class": {
+          "ASM": {
+            "support": 417,
+            "predicted": 417,
+            "tp": 400,
+            "fp": 17,
+            "fn": 17,
+            "precision": 0.9592326139088729,
+            "recall": 0.9592326139088729,
+            "f1": 0.9592326139088729
+          },
+          "CAL": {
+            "support": 39,
+            "predicted": 37,
+            "tp": 23,
+            "fp": 14,
+            "fn": 16,
+            "precision": 0.6216216216216216,
+            "recall": 0.5897435897435898,
+            "f1": 0.6052631578947368
+          },
+          "FLAG": {
+            "support": 14,
+            "predicted": 16,
+            "tp": 12,
+            "fp": 4,
+            "fn": 2,
+            "precision": 0.75,
+            "recall": 0.8571428571428571,
+            "f1": 0.8
+          }
+        },
+        "macro_f1": 0.7881652572678699,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 13,
+          "human_CAL_model_ASM": 16,
+          "CAL_false_positives_vs_reference": 14,
+          "CAL_false_negatives_vs_reference": 16,
+          "net_CAL_count_difference": -2
+        }
+      },
+      "H4/H5": {
+        "n": 470,
+        "correct": 422,
+        "kappa": 0.48298384324510124,
+        "raw_agreement": 0.8978723404255319,
+        "chance_agreement": 0.80246717971933,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 395,
+            "CAL": 15,
+            "FLAG": 11
+          },
+          "CAL": {
+            "ASM": 22,
+            "CAL": 22,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 0,
+            "CAL": 0,
+            "FLAG": 5
+          }
+        },
+        "reference_distribution": {
+          "ASM": 421,
+          "CAL": 44,
+          "FLAG": 5
+        },
+        "predicted_distribution": {
+          "ASM": 417,
+          "CAL": 37,
+          "FLAG": 16
+        },
+        "per_class": {
+          "ASM": {
+            "support": 421,
+            "predicted": 417,
+            "tp": 395,
+            "fp": 22,
+            "fn": 26,
+            "precision": 0.947242206235012,
+            "recall": 0.9382422802850356,
+            "f1": 0.9427207637231504
+          },
+          "CAL": {
+            "support": 44,
+            "predicted": 37,
+            "tp": 22,
+            "fp": 15,
+            "fn": 22,
+            "precision": 0.5945945945945946,
+            "recall": 0.5,
+            "f1": 0.5432098765432098
+          },
+          "FLAG": {
+            "support": 5,
+            "predicted": 16,
+            "tp": 5,
+            "fp": 11,
+            "fn": 0,
+            "precision": 0.3125,
+            "recall": 1.0,
+            "f1": 0.47619047619047616
+          }
+        },
+        "macro_f1": 0.6540403721522788,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 15,
+          "human_CAL_model_ASM": 22,
+          "CAL_false_positives_vs_reference": 15,
+          "CAL_false_negatives_vs_reference": 22,
+          "net_CAL_count_difference": -7
+        }
+      }
+    },
+    "leave_one_out": {
+      "H1": {
+        "n": 470,
+        "correct": 423,
+        "kappa": 0.6226189459297856,
+        "raw_agreement": 0.9,
+        "chance_agreement": 0.7350158442734269,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 377,
+            "CAL": 40,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 4,
+            "CAL": 34,
+            "FLAG": 1
+          },
+          "FLAG": {
+            "ASM": 0,
+            "CAL": 1,
+            "FLAG": 12
+          }
+        },
+        "reference_distribution": {
+          "ASM": 418,
+          "CAL": 39,
+          "FLAG": 13
+        },
+        "predicted_distribution": {
+          "ASM": 381,
+          "CAL": 75,
+          "FLAG": 14
+        },
+        "per_class": {
+          "ASM": {
+            "support": 418,
+            "predicted": 381,
+            "tp": 377,
+            "fp": 4,
+            "fn": 41,
+            "precision": 0.989501312335958,
+            "recall": 0.9019138755980861,
+            "f1": 0.9436795994993742
+          },
+          "CAL": {
+            "support": 39,
+            "predicted": 75,
+            "tp": 34,
+            "fp": 41,
+            "fn": 5,
+            "precision": 0.4533333333333333,
+            "recall": 0.8717948717948718,
+            "f1": 0.5964912280701754
+          },
+          "FLAG": {
+            "support": 13,
+            "predicted": 14,
+            "tp": 12,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.8571428571428571,
+            "recall": 0.9230769230769231,
+            "f1": 0.8888888888888888
+          }
+        },
+        "macro_f1": 0.8096865721528128,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 40,
+          "human_CAL_model_ASM": 4,
+          "CAL_false_positives_vs_reference": 41,
+          "CAL_false_negatives_vs_reference": 5,
+          "net_CAL_count_difference": 36
+        }
+      },
+      "H2": {
+        "n": 470,
+        "correct": 400,
+        "kappa": 0.5131767804560454,
+        "raw_agreement": 0.851063829787234,
+        "chance_agreement": 0.6940651878678135,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 353,
+            "CAL": 68,
+            "FLAG": 0
+          },
+          "CAL": {
+            "ASM": 1,
+            "CAL": 35,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 1,
+            "CAL": 0,
+            "FLAG": 12
+          }
+        },
+        "reference_distribution": {
+          "ASM": 421,
+          "CAL": 36,
+          "FLAG": 13
+        },
+        "predicted_distribution": {
+          "ASM": 355,
+          "CAL": 103,
+          "FLAG": 12
+        },
+        "per_class": {
+          "ASM": {
+            "support": 421,
+            "predicted": 355,
+            "tp": 353,
+            "fp": 2,
+            "fn": 68,
+            "precision": 0.9943661971830986,
+            "recall": 0.838479809976247,
+            "f1": 0.9097938144329897
+          },
+          "CAL": {
+            "support": 36,
+            "predicted": 103,
+            "tp": 35,
+            "fp": 68,
+            "fn": 1,
+            "precision": 0.33980582524271846,
+            "recall": 0.9722222222222222,
+            "f1": 0.5035971223021583
+          },
+          "FLAG": {
+            "support": 13,
+            "predicted": 12,
+            "tp": 12,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9230769230769231,
+            "f1": 0.96
+          }
+        },
+        "macro_f1": 0.7911303122450493,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 68,
+          "human_CAL_model_ASM": 1,
+          "CAL_false_positives_vs_reference": 68,
+          "CAL_false_negatives_vs_reference": 1,
+          "net_CAL_count_difference": 67
+        }
+      },
+      "H3": {
+        "n": 470,
+        "correct": 445,
+        "kappa": 0.7508428931911193,
+        "raw_agreement": 0.9468085106382979,
+        "chance_agreement": 0.7865142598460843,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 402,
+            "CAL": 8,
+            "FLAG": 2
+          },
+          "CAL": {
+            "ASM": 14,
+            "CAL": 31,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 1,
+            "CAL": 0,
+            "FLAG": 12
+          }
+        },
+        "reference_distribution": {
+          "ASM": 412,
+          "CAL": 45,
+          "FLAG": 13
+        },
+        "predicted_distribution": {
+          "ASM": 417,
+          "CAL": 39,
+          "FLAG": 14
+        },
+        "per_class": {
+          "ASM": {
+            "support": 412,
+            "predicted": 417,
+            "tp": 402,
+            "fp": 15,
+            "fn": 10,
+            "precision": 0.9640287769784173,
+            "recall": 0.9757281553398058,
+            "f1": 0.9698431845597105
+          },
+          "CAL": {
+            "support": 45,
+            "predicted": 39,
+            "tp": 31,
+            "fp": 8,
+            "fn": 14,
+            "precision": 0.7948717948717948,
+            "recall": 0.6888888888888889,
+            "f1": 0.7380952380952381
+          },
+          "FLAG": {
+            "support": 13,
+            "predicted": 14,
+            "tp": 12,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.8571428571428571,
+            "recall": 0.9230769230769231,
+            "f1": 0.8888888888888888
+          }
+        },
+        "macro_f1": 0.8656091038479459,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 8,
+          "human_CAL_model_ASM": 14,
+          "CAL_false_positives_vs_reference": 8,
+          "CAL_false_negatives_vs_reference": 14,
+          "net_CAL_count_difference": -6
+        }
+      },
+      "H4": {
+        "n": 470,
+        "correct": 436,
+        "kappa": 0.639049512106975,
+        "raw_agreement": 0.9276595744680851,
+        "chance_agreement": 0.7995835219556361,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 401,
+            "CAL": 14,
+            "FLAG": 0
+          },
+          "CAL": {
+            "ASM": 12,
+            "CAL": 30,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 8,
+            "CAL": 0,
+            "FLAG": 5
+          }
+        },
+        "reference_distribution": {
+          "ASM": 415,
+          "CAL": 42,
+          "FLAG": 13
+        },
+        "predicted_distribution": {
+          "ASM": 421,
+          "CAL": 44,
+          "FLAG": 5
+        },
+        "per_class": {
+          "ASM": {
+            "support": 415,
+            "predicted": 421,
+            "tp": 401,
+            "fp": 20,
+            "fn": 14,
+            "precision": 0.9524940617577197,
+            "recall": 0.9662650602409638,
+            "f1": 0.9593301435406698
+          },
+          "CAL": {
+            "support": 42,
+            "predicted": 44,
+            "tp": 30,
+            "fp": 14,
+            "fn": 12,
+            "precision": 0.6818181818181818,
+            "recall": 0.7142857142857143,
+            "f1": 0.6976744186046512
+          },
+          "FLAG": {
+            "support": 13,
+            "predicted": 5,
+            "tp": 5,
+            "fp": 0,
+            "fn": 8,
+            "precision": 1.0,
+            "recall": 0.38461538461538464,
+            "f1": 0.5555555555555556
+          }
+        },
+        "macro_f1": 0.7375200392336255,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 14,
+          "human_CAL_model_ASM": 12,
+          "CAL_false_positives_vs_reference": 14,
+          "CAL_false_negatives_vs_reference": 12,
+          "net_CAL_count_difference": 2
+        }
+      },
+      "H5": {
+        "n": 470,
+        "correct": 435,
+        "kappa": 0.6571702477960942,
+        "raw_agreement": 0.925531914893617,
+        "chance_agreement": 0.7827840651878678,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 396,
+            "CAL": 11,
+            "FLAG": 3
+          },
+          "CAL": {
+            "ASM": 21,
+            "CAL": 26,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 0,
+            "CAL": 0,
+            "FLAG": 13
+          }
+        },
+        "reference_distribution": {
+          "ASM": 410,
+          "CAL": 47,
+          "FLAG": 13
+        },
+        "predicted_distribution": {
+          "ASM": 417,
+          "CAL": 37,
+          "FLAG": 16
+        },
+        "per_class": {
+          "ASM": {
+            "support": 410,
+            "predicted": 417,
+            "tp": 396,
+            "fp": 21,
+            "fn": 14,
+            "precision": 0.9496402877697842,
+            "recall": 0.9658536585365853,
+            "f1": 0.9576783555018138
+          },
+          "CAL": {
+            "support": 47,
+            "predicted": 37,
+            "tp": 26,
+            "fp": 11,
+            "fn": 21,
+            "precision": 0.7027027027027027,
+            "recall": 0.5531914893617021,
+            "f1": 0.6190476190476191
+          },
+          "FLAG": {
+            "support": 13,
+            "predicted": 16,
+            "tp": 13,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.8125,
+            "recall": 1.0,
+            "f1": 0.896551724137931
+          }
+        },
+        "macro_f1": 0.8244258995624546,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 11,
+          "human_CAL_model_ASM": 21,
+          "CAL_false_positives_vs_reference": 11,
+          "CAL_false_negatives_vs_reference": 21,
+          "net_CAL_count_difference": -10
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "Qwen": {
+      "all": {
+        "n": 470,
+        "correct": 421,
+        "kappa": 0.6164990341703858,
+        "raw_agreement": 0.8957446808510638,
+        "chance_agreement": 0.7281484834766863,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 372,
+            "CAL": 33,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 5,
+            "CAL": 46,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 9,
+            "CAL": 1,
+            "FLAG": 3
+          }
+        },
+        "reference_distribution": {
+          "ASM": 406,
+          "CAL": 51,
+          "FLAG": 13
+        },
+        "predicted_distribution": {
+          "ASM": 386,
+          "CAL": 80,
+          "FLAG": 4
+        },
+        "per_class": {
+          "ASM": {
+            "support": 406,
+            "predicted": 386,
+            "tp": 372,
+            "fp": 14,
+            "fn": 34,
+            "precision": 0.9637305699481865,
+            "recall": 0.916256157635468,
+            "f1": 0.9393939393939394
+          },
+          "CAL": {
+            "support": 51,
+            "predicted": 80,
+            "tp": 46,
+            "fp": 34,
+            "fn": 5,
+            "precision": 0.575,
+            "recall": 0.9019607843137255,
+            "f1": 0.7022900763358778
+          },
+          "FLAG": {
+            "support": 13,
+            "predicted": 4,
+            "tp": 3,
+            "fp": 1,
+            "fn": 10,
+            "precision": 0.75,
+            "recall": 0.23076923076923078,
+            "f1": 0.35294117647058826
+          }
+        },
+        "macro_f1": 0.6648750640668019,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 33,
+          "human_CAL_model_ASM": 5,
+          "CAL_false_positives_vs_reference": 34,
+          "CAL_false_negatives_vs_reference": 5,
+          "net_CAL_count_difference": 29
+        }
+      },
+      "human_unanimous": {
+        "n": 352,
+        "correct": 342,
+        "kappa": 0.7690894778273417,
+        "raw_agreement": 0.9715909090909091,
+        "chance_agreement": 0.8769692665289256,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 324,
+            "CAL": 8,
+            "FLAG": 0
+          },
+          "CAL": {
+            "ASM": 0,
+            "CAL": 17,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 2,
+            "CAL": 0,
+            "FLAG": 1
+          }
+        },
+        "reference_distribution": {
+          "ASM": 332,
+          "CAL": 17,
+          "FLAG": 3
+        },
+        "predicted_distribution": {
+          "ASM": 326,
+          "CAL": 25,
+          "FLAG": 1
+        },
+        "per_class": {
+          "ASM": {
+            "support": 332,
+            "predicted": 326,
+            "tp": 324,
+            "fp": 2,
+            "fn": 8,
+            "precision": 0.9938650306748467,
+            "recall": 0.9759036144578314,
+            "f1": 0.9848024316109423
+          },
+          "CAL": {
+            "support": 17,
+            "predicted": 25,
+            "tp": 17,
+            "fp": 8,
+            "fn": 0,
+            "precision": 0.68,
+            "recall": 1.0,
+            "f1": 0.8095238095238095
+          },
+          "FLAG": {
+            "support": 3,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          }
+        },
+        "macro_f1": 0.764775413711584,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 8,
+          "human_CAL_model_ASM": 0,
+          "CAL_false_positives_vs_reference": 8,
+          "CAL_false_negatives_vs_reference": 0,
+          "net_CAL_count_difference": 8
+        }
+      },
+      "human_contested": {
+        "n": 118,
+        "correct": 79,
+        "kappa": 0.39319620253164556,
+        "raw_agreement": 0.6694915254237288,
+        "chance_agreement": 0.4553289284688308,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 48,
+            "CAL": 25,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 5,
+            "CAL": 29,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 7,
+            "CAL": 1,
+            "FLAG": 2
+          }
+        },
+        "reference_distribution": {
+          "ASM": 74,
+          "CAL": 34,
+          "FLAG": 10
+        },
+        "predicted_distribution": {
+          "ASM": 60,
+          "CAL": 55,
+          "FLAG": 3
+        },
+        "per_class": {
+          "ASM": {
+            "support": 74,
+            "predicted": 60,
+            "tp": 48,
+            "fp": 12,
+            "fn": 26,
+            "precision": 0.8,
+            "recall": 0.6486486486486487,
+            "f1": 0.7164179104477612
+          },
+          "CAL": {
+            "support": 34,
+            "predicted": 55,
+            "tp": 29,
+            "fp": 26,
+            "fn": 5,
+            "precision": 0.5272727272727272,
+            "recall": 0.8529411764705882,
+            "f1": 0.651685393258427
+          },
+          "FLAG": {
+            "support": 10,
+            "predicted": 3,
+            "tp": 2,
+            "fp": 1,
+            "fn": 8,
+            "precision": 0.6666666666666666,
+            "recall": 0.2,
+            "f1": 0.3076923076923077
+          }
+        },
+        "macro_f1": 0.5585985371328319,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 25,
+          "human_CAL_model_ASM": 5,
+          "CAL_false_positives_vs_reference": 26,
+          "CAL_false_negatives_vs_reference": 5,
+          "net_CAL_count_difference": 21
+        }
+      }
+    },
+    "Nemotron": {
+      "all": {
+        "n": 470,
+        "correct": 418,
+        "kappa": 0.6023365170276117,
+        "raw_agreement": 0.8893617021276595,
+        "chance_agreement": 0.7217790855590765,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 370,
+            "CAL": 32,
+            "FLAG": 4
+          },
+          "CAL": {
+            "ASM": 12,
+            "CAL": 39,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 1,
+            "CAL": 3,
+            "FLAG": 9
+          }
+        },
+        "reference_distribution": {
+          "ASM": 406,
+          "CAL": 51,
+          "FLAG": 13
+        },
+        "predicted_distribution": {
+          "ASM": 383,
+          "CAL": 74,
+          "FLAG": 13
+        },
+        "per_class": {
+          "ASM": {
+            "support": 406,
+            "predicted": 383,
+            "tp": 370,
+            "fp": 13,
+            "fn": 36,
+            "precision": 0.9660574412532638,
+            "recall": 0.9113300492610837,
+            "f1": 0.9378960709759189
+          },
+          "CAL": {
+            "support": 51,
+            "predicted": 74,
+            "tp": 39,
+            "fp": 35,
+            "fn": 12,
+            "precision": 0.527027027027027,
+            "recall": 0.7647058823529411,
+            "f1": 0.624
+          },
+          "FLAG": {
+            "support": 13,
+            "predicted": 13,
+            "tp": 9,
+            "fp": 4,
+            "fn": 4,
+            "precision": 0.6923076923076923,
+            "recall": 0.6923076923076923,
+            "f1": 0.6923076923076923
+          }
+        },
+        "macro_f1": 0.7514012544278703,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 32,
+          "human_CAL_model_ASM": 12,
+          "CAL_false_positives_vs_reference": 35,
+          "CAL_false_negatives_vs_reference": 12,
+          "net_CAL_count_difference": 23
+        }
+      },
+      "human_unanimous": {
+        "n": 352,
+        "correct": 339,
+        "kappa": 0.7288296296296292,
+        "raw_agreement": 0.9630681818181818,
+        "chance_agreement": 0.8638058496900827,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 320,
+            "CAL": 10,
+            "FLAG": 2
+          },
+          "CAL": {
+            "ASM": 1,
+            "CAL": 16,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 0,
+            "CAL": 0,
+            "FLAG": 3
+          }
+        },
+        "reference_distribution": {
+          "ASM": 332,
+          "CAL": 17,
+          "FLAG": 3
+        },
+        "predicted_distribution": {
+          "ASM": 321,
+          "CAL": 26,
+          "FLAG": 5
+        },
+        "per_class": {
+          "ASM": {
+            "support": 332,
+            "predicted": 321,
+            "tp": 320,
+            "fp": 1,
+            "fn": 12,
+            "precision": 0.9968847352024922,
+            "recall": 0.963855421686747,
+            "f1": 0.9800918836140888
+          },
+          "CAL": {
+            "support": 17,
+            "predicted": 26,
+            "tp": 16,
+            "fp": 10,
+            "fn": 1,
+            "precision": 0.6153846153846154,
+            "recall": 0.9411764705882353,
+            "f1": 0.7441860465116279
+          },
+          "FLAG": {
+            "support": 3,
+            "predicted": 5,
+            "tp": 3,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1": 0.75
+          }
+        },
+        "macro_f1": 0.8247593100419056,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 10,
+          "human_CAL_model_ASM": 1,
+          "CAL_false_positives_vs_reference": 10,
+          "CAL_false_negatives_vs_reference": 1,
+          "net_CAL_count_difference": 9
+        }
+      },
+      "human_contested": {
+        "n": 118,
+        "correct": 79,
+        "kappa": 0.39637985309548796,
+        "raw_agreement": 0.6694915254237288,
+        "chance_agreement": 0.45245619074978455,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 50,
+            "CAL": 22,
+            "FLAG": 2
+          },
+          "CAL": {
+            "ASM": 11,
+            "CAL": 23,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 1,
+            "CAL": 3,
+            "FLAG": 6
+          }
+        },
+        "reference_distribution": {
+          "ASM": 74,
+          "CAL": 34,
+          "FLAG": 10
+        },
+        "predicted_distribution": {
+          "ASM": 62,
+          "CAL": 48,
+          "FLAG": 8
+        },
+        "per_class": {
+          "ASM": {
+            "support": 74,
+            "predicted": 62,
+            "tp": 50,
+            "fp": 12,
+            "fn": 24,
+            "precision": 0.8064516129032258,
+            "recall": 0.6756756756756757,
+            "f1": 0.7352941176470589
+          },
+          "CAL": {
+            "support": 34,
+            "predicted": 48,
+            "tp": 23,
+            "fp": 25,
+            "fn": 11,
+            "precision": 0.4791666666666667,
+            "recall": 0.6764705882352942,
+            "f1": 0.5609756097560976
+          },
+          "FLAG": {
+            "support": 10,
+            "predicted": 8,
+            "tp": 6,
+            "fp": 2,
+            "fn": 4,
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6666666666666666
+          }
+        },
+        "macro_f1": 0.6543121313566077,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 22,
+          "human_CAL_model_ASM": 11,
+          "CAL_false_positives_vs_reference": 25,
+          "CAL_false_negatives_vs_reference": 11,
+          "net_CAL_count_difference": 14
+        }
+      }
+    },
+    "Gemma": {
+      "all": {
+        "n": 470,
+        "correct": 421,
+        "kappa": 0.6295581399089579,
+        "raw_agreement": 0.8957446808510638,
+        "chance_agreement": 0.7185649615210502,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 369,
+            "CAL": 36,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 11,
+            "CAL": 40,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 1,
+            "CAL": 0,
+            "FLAG": 12
+          }
+        },
+        "reference_distribution": {
+          "ASM": 406,
+          "CAL": 51,
+          "FLAG": 13
+        },
+        "predicted_distribution": {
+          "ASM": 381,
+          "CAL": 76,
+          "FLAG": 13
+        },
+        "per_class": {
+          "ASM": {
+            "support": 406,
+            "predicted": 381,
+            "tp": 369,
+            "fp": 12,
+            "fn": 37,
+            "precision": 0.968503937007874,
+            "recall": 0.9088669950738916,
+            "f1": 0.9377382465057179
+          },
+          "CAL": {
+            "support": 51,
+            "predicted": 76,
+            "tp": 40,
+            "fp": 36,
+            "fn": 11,
+            "precision": 0.5263157894736842,
+            "recall": 0.7843137254901961,
+            "f1": 0.6299212598425197
+          },
+          "FLAG": {
+            "support": 13,
+            "predicted": 13,
+            "tp": 12,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.9230769230769231,
+            "recall": 0.9230769230769231,
+            "f1": 0.9230769230769231
+          }
+        },
+        "macro_f1": 0.8302454764750536,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 36,
+          "human_CAL_model_ASM": 11,
+          "CAL_false_positives_vs_reference": 36,
+          "CAL_false_negatives_vs_reference": 11,
+          "net_CAL_count_difference": 25
+        }
+      },
+      "human_unanimous": {
+        "n": 352,
+        "correct": 333,
+        "kappa": 0.6173256279681868,
+        "raw_agreement": 0.9460227272727273,
+        "chance_agreement": 0.8589472494834711,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 316,
+            "CAL": 16,
+            "FLAG": 0
+          },
+          "CAL": {
+            "ASM": 3,
+            "CAL": 14,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 0,
+            "CAL": 0,
+            "FLAG": 3
+          }
+        },
+        "reference_distribution": {
+          "ASM": 332,
+          "CAL": 17,
+          "FLAG": 3
+        },
+        "predicted_distribution": {
+          "ASM": 319,
+          "CAL": 30,
+          "FLAG": 3
+        },
+        "per_class": {
+          "ASM": {
+            "support": 332,
+            "predicted": 319,
+            "tp": 316,
+            "fp": 3,
+            "fn": 16,
+            "precision": 0.9905956112852664,
+            "recall": 0.9518072289156626,
+            "f1": 0.9708141321044547
+          },
+          "CAL": {
+            "support": 17,
+            "predicted": 30,
+            "tp": 14,
+            "fp": 16,
+            "fn": 3,
+            "precision": 0.4666666666666667,
+            "recall": 0.8235294117647058,
+            "f1": 0.5957446808510638
+          },
+          "FLAG": {
+            "support": 3,
+            "predicted": 3,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "macro_f1": 0.8555196043185062,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 16,
+          "human_CAL_model_ASM": 3,
+          "CAL_false_positives_vs_reference": 16,
+          "CAL_false_negatives_vs_reference": 3,
+          "net_CAL_count_difference": 13
+        }
+      },
+      "human_contested": {
+        "n": 118,
+        "correct": 88,
+        "kappa": 0.5385818561001042,
+        "raw_agreement": 0.7457627118644068,
+        "chance_agreement": 0.44900890548692907,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 53,
+            "CAL": 20,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 8,
+            "CAL": 26,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 1,
+            "CAL": 0,
+            "FLAG": 9
+          }
+        },
+        "reference_distribution": {
+          "ASM": 74,
+          "CAL": 34,
+          "FLAG": 10
+        },
+        "predicted_distribution": {
+          "ASM": 62,
+          "CAL": 46,
+          "FLAG": 10
+        },
+        "per_class": {
+          "ASM": {
+            "support": 74,
+            "predicted": 62,
+            "tp": 53,
+            "fp": 9,
+            "fn": 21,
+            "precision": 0.8548387096774194,
+            "recall": 0.7162162162162162,
+            "f1": 0.7794117647058824
+          },
+          "CAL": {
+            "support": 34,
+            "predicted": 46,
+            "tp": 26,
+            "fp": 20,
+            "fn": 8,
+            "precision": 0.5652173913043478,
+            "recall": 0.7647058823529411,
+            "f1": 0.65
+          },
+          "FLAG": {
+            "support": 10,
+            "predicted": 10,
+            "tp": 9,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.9,
+            "recall": 0.9,
+            "f1": 0.9
+          }
+        },
+        "macro_f1": 0.7764705882352941,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 20,
+          "human_CAL_model_ASM": 8,
+          "CAL_false_positives_vs_reference": 20,
+          "CAL_false_negatives_vs_reference": 8,
+          "net_CAL_count_difference": 12
+        }
+      }
+    },
+    "ChatGPT": {
+      "all": {
+        "n": 470,
+        "correct": 426,
+        "kappa": 0.6602930547342137,
+        "raw_agreement": 0.9063829787234042,
+        "chance_agreement": 0.7244182888184699,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 374,
+            "CAL": 31,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 5,
+            "CAL": 46,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 5,
+            "CAL": 2,
+            "FLAG": 6
+          }
+        },
+        "reference_distribution": {
+          "ASM": 406,
+          "CAL": 51,
+          "FLAG": 13
+        },
+        "predicted_distribution": {
+          "ASM": 384,
+          "CAL": 79,
+          "FLAG": 7
+        },
+        "per_class": {
+          "ASM": {
+            "support": 406,
+            "predicted": 384,
+            "tp": 374,
+            "fp": 10,
+            "fn": 32,
+            "precision": 0.9739583333333334,
+            "recall": 0.9211822660098522,
+            "f1": 0.9468354430379747
+          },
+          "CAL": {
+            "support": 51,
+            "predicted": 79,
+            "tp": 46,
+            "fp": 33,
+            "fn": 5,
+            "precision": 0.5822784810126582,
+            "recall": 0.9019607843137255,
+            "f1": 0.7076923076923077
+          },
+          "FLAG": {
+            "support": 13,
+            "predicted": 7,
+            "tp": 6,
+            "fp": 1,
+            "fn": 7,
+            "precision": 0.8571428571428571,
+            "recall": 0.46153846153846156,
+            "f1": 0.6
+          }
+        },
+        "macro_f1": 0.7515092502434274,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 31,
+          "human_CAL_model_ASM": 5,
+          "CAL_false_positives_vs_reference": 33,
+          "CAL_false_negatives_vs_reference": 5,
+          "net_CAL_count_difference": 28
+        }
+      },
+      "human_unanimous": {
+        "n": 352,
+        "correct": 342,
+        "kappa": 0.7690894778273417,
+        "raw_agreement": 0.9715909090909091,
+        "chance_agreement": 0.8769692665289256,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 324,
+            "CAL": 8,
+            "FLAG": 0
+          },
+          "CAL": {
+            "ASM": 0,
+            "CAL": 17,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 2,
+            "CAL": 0,
+            "FLAG": 1
+          }
+        },
+        "reference_distribution": {
+          "ASM": 332,
+          "CAL": 17,
+          "FLAG": 3
+        },
+        "predicted_distribution": {
+          "ASM": 326,
+          "CAL": 25,
+          "FLAG": 1
+        },
+        "per_class": {
+          "ASM": {
+            "support": 332,
+            "predicted": 326,
+            "tp": 324,
+            "fp": 2,
+            "fn": 8,
+            "precision": 0.9938650306748467,
+            "recall": 0.9759036144578314,
+            "f1": 0.9848024316109423
+          },
+          "CAL": {
+            "support": 17,
+            "predicted": 25,
+            "tp": 17,
+            "fp": 8,
+            "fn": 0,
+            "precision": 0.68,
+            "recall": 1.0,
+            "f1": 0.8095238095238095
+          },
+          "FLAG": {
+            "support": 3,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          }
+        },
+        "macro_f1": 0.764775413711584,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 8,
+          "human_CAL_model_ASM": 0,
+          "CAL_false_positives_vs_reference": 8,
+          "CAL_false_negatives_vs_reference": 0,
+          "net_CAL_count_difference": 8
+        }
+      },
+      "human_contested": {
+        "n": 118,
+        "correct": 84,
+        "kappa": 0.4813857290589452,
+        "raw_agreement": 0.711864406779661,
+        "chance_agreement": 0.444412525136455,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 50,
+            "CAL": 23,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 5,
+            "CAL": 29,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 3,
+            "CAL": 2,
+            "FLAG": 5
+          }
+        },
+        "reference_distribution": {
+          "ASM": 74,
+          "CAL": 34,
+          "FLAG": 10
+        },
+        "predicted_distribution": {
+          "ASM": 58,
+          "CAL": 54,
+          "FLAG": 6
+        },
+        "per_class": {
+          "ASM": {
+            "support": 74,
+            "predicted": 58,
+            "tp": 50,
+            "fp": 8,
+            "fn": 24,
+            "precision": 0.8620689655172413,
+            "recall": 0.6756756756756757,
+            "f1": 0.7575757575757576
+          },
+          "CAL": {
+            "support": 34,
+            "predicted": 54,
+            "tp": 29,
+            "fp": 25,
+            "fn": 5,
+            "precision": 0.5370370370370371,
+            "recall": 0.8529411764705882,
+            "f1": 0.6590909090909091
+          },
+          "FLAG": {
+            "support": 10,
+            "predicted": 6,
+            "tp": 5,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.8333333333333334,
+            "recall": 0.5,
+            "f1": 0.625
+          }
+        },
+        "macro_f1": 0.6805555555555555,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 23,
+          "human_CAL_model_ASM": 5,
+          "CAL_false_positives_vs_reference": 25,
+          "CAL_false_negatives_vs_reference": 5,
+          "net_CAL_count_difference": 20
+        }
+      }
+    },
+    "Gemini": {
+      "all": {
+        "n": 470,
+        "correct": 431,
+        "kappa": 0.6900522497844064,
+        "raw_agreement": 0.9170212765957447,
+        "chance_agreement": 0.7322815753734722,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 378,
+            "CAL": 27,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 5,
+            "CAL": 46,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 6,
+            "CAL": 0,
+            "FLAG": 7
+          }
+        },
+        "reference_distribution": {
+          "ASM": 406,
+          "CAL": 51,
+          "FLAG": 13
+        },
+        "predicted_distribution": {
+          "ASM": 389,
+          "CAL": 73,
+          "FLAG": 8
+        },
+        "per_class": {
+          "ASM": {
+            "support": 406,
+            "predicted": 389,
+            "tp": 378,
+            "fp": 11,
+            "fn": 28,
+            "precision": 0.9717223650385605,
+            "recall": 0.9310344827586207,
+            "f1": 0.9509433962264151
+          },
+          "CAL": {
+            "support": 51,
+            "predicted": 73,
+            "tp": 46,
+            "fp": 27,
+            "fn": 5,
+            "precision": 0.6301369863013698,
+            "recall": 0.9019607843137255,
+            "f1": 0.7419354838709677
+          },
+          "FLAG": {
+            "support": 13,
+            "predicted": 8,
+            "tp": 7,
+            "fp": 1,
+            "fn": 6,
+            "precision": 0.875,
+            "recall": 0.5384615384615384,
+            "f1": 0.6666666666666666
+          }
+        },
+        "macro_f1": 0.7865151822546831,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 27,
+          "human_CAL_model_ASM": 5,
+          "CAL_false_positives_vs_reference": 27,
+          "CAL_false_negatives_vs_reference": 5,
+          "net_CAL_count_difference": 22
+        }
+      },
+      "human_unanimous": {
+        "n": 352,
+        "correct": 342,
+        "kappa": 0.7591350759545638,
+        "raw_agreement": 0.9715909090909091,
+        "chance_agreement": 0.8820538481404959,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 325,
+            "CAL": 6,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 0,
+            "CAL": 17,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 3,
+            "CAL": 0,
+            "FLAG": 0
+          }
+        },
+        "reference_distribution": {
+          "ASM": 332,
+          "CAL": 17,
+          "FLAG": 3
+        },
+        "predicted_distribution": {
+          "ASM": 328,
+          "CAL": 23,
+          "FLAG": 1
+        },
+        "per_class": {
+          "ASM": {
+            "support": 332,
+            "predicted": 328,
+            "tp": 325,
+            "fp": 3,
+            "fn": 7,
+            "precision": 0.9908536585365854,
+            "recall": 0.9789156626506024,
+            "f1": 0.9848484848484849
+          },
+          "CAL": {
+            "support": 17,
+            "predicted": 23,
+            "tp": 17,
+            "fp": 6,
+            "fn": 0,
+            "precision": 0.7391304347826086,
+            "recall": 1.0,
+            "f1": 0.85
+          },
+          "FLAG": {
+            "support": 3,
+            "predicted": 1,
+            "tp": 0,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macro_f1": 0.6116161616161616,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 6,
+          "human_CAL_model_ASM": 0,
+          "CAL_false_positives_vs_reference": 6,
+          "CAL_false_negatives_vs_reference": 0,
+          "net_CAL_count_difference": 6
+        }
+      },
+      "human_contested": {
+        "n": 118,
+        "correct": 89,
+        "kappa": 0.5520942408376964,
+        "raw_agreement": 0.7542372881355932,
+        "chance_agreement": 0.45130709566216604,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 53,
+            "CAL": 21,
+            "FLAG": 0
+          },
+          "CAL": {
+            "ASM": 5,
+            "CAL": 29,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 3,
+            "CAL": 0,
+            "FLAG": 7
+          }
+        },
+        "reference_distribution": {
+          "ASM": 74,
+          "CAL": 34,
+          "FLAG": 10
+        },
+        "predicted_distribution": {
+          "ASM": 61,
+          "CAL": 50,
+          "FLAG": 7
+        },
+        "per_class": {
+          "ASM": {
+            "support": 74,
+            "predicted": 61,
+            "tp": 53,
+            "fp": 8,
+            "fn": 21,
+            "precision": 0.8688524590163934,
+            "recall": 0.7162162162162162,
+            "f1": 0.7851851851851852
+          },
+          "CAL": {
+            "support": 34,
+            "predicted": 50,
+            "tp": 29,
+            "fp": 21,
+            "fn": 5,
+            "precision": 0.58,
+            "recall": 0.8529411764705882,
+            "f1": 0.6904761904761905
+          },
+          "FLAG": {
+            "support": 10,
+            "predicted": 7,
+            "tp": 7,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.7,
+            "f1": 0.8235294117647058
+          }
+        },
+        "macro_f1": 0.7663969291420272,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 21,
+          "human_CAL_model_ASM": 5,
+          "CAL_false_positives_vs_reference": 21,
+          "CAL_false_negatives_vs_reference": 5,
+          "net_CAL_count_difference": 16
+        }
+      }
+    },
+    "Opus 4.6": {
+      "all": {
+        "n": 470,
+        "correct": 427,
+        "kappa": 0.6452581137771851,
+        "raw_agreement": 0.9085106382978724,
+        "chance_agreement": 0.7420959710276143,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 379,
+            "CAL": 26,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 9,
+            "CAL": 42,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 7,
+            "CAL": 0,
+            "FLAG": 6
+          }
+        },
+        "reference_distribution": {
+          "ASM": 406,
+          "CAL": 51,
+          "FLAG": 13
+        },
+        "predicted_distribution": {
+          "ASM": 395,
+          "CAL": 68,
+          "FLAG": 7
+        },
+        "per_class": {
+          "ASM": {
+            "support": 406,
+            "predicted": 395,
+            "tp": 379,
+            "fp": 16,
+            "fn": 27,
+            "precision": 0.959493670886076,
+            "recall": 0.9334975369458128,
+            "f1": 0.9463171036204744
+          },
+          "CAL": {
+            "support": 51,
+            "predicted": 68,
+            "tp": 42,
+            "fp": 26,
+            "fn": 9,
+            "precision": 0.6176470588235294,
+            "recall": 0.8235294117647058,
+            "f1": 0.7058823529411765
+          },
+          "FLAG": {
+            "support": 13,
+            "predicted": 7,
+            "tp": 6,
+            "fp": 1,
+            "fn": 7,
+            "precision": 0.8571428571428571,
+            "recall": 0.46153846153846156,
+            "f1": 0.6
+          }
+        },
+        "macro_f1": 0.7507331521872169,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 26,
+          "human_CAL_model_ASM": 9,
+          "CAL_false_positives_vs_reference": 26,
+          "CAL_false_negatives_vs_reference": 9,
+          "net_CAL_count_difference": 17
+        }
+      },
+      "human_unanimous": {
+        "n": 352,
+        "correct": 338,
+        "kappa": 0.6627891063363894,
+        "raw_agreement": 0.9602272727272727,
+        "chance_agreement": 0.8820538481404959,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 323,
+            "CAL": 9,
+            "FLAG": 0
+          },
+          "CAL": {
+            "ASM": 3,
+            "CAL": 14,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 2,
+            "CAL": 0,
+            "FLAG": 1
+          }
+        },
+        "reference_distribution": {
+          "ASM": 332,
+          "CAL": 17,
+          "FLAG": 3
+        },
+        "predicted_distribution": {
+          "ASM": 328,
+          "CAL": 23,
+          "FLAG": 1
+        },
+        "per_class": {
+          "ASM": {
+            "support": 332,
+            "predicted": 328,
+            "tp": 323,
+            "fp": 5,
+            "fn": 9,
+            "precision": 0.9847560975609756,
+            "recall": 0.9728915662650602,
+            "f1": 0.9787878787878788
+          },
+          "CAL": {
+            "support": 17,
+            "predicted": 23,
+            "tp": 14,
+            "fp": 9,
+            "fn": 3,
+            "precision": 0.6086956521739131,
+            "recall": 0.8235294117647058,
+            "f1": 0.7
+          },
+          "FLAG": {
+            "support": 3,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          }
+        },
+        "macro_f1": 0.7262626262626263,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 9,
+          "human_CAL_model_ASM": 3,
+          "CAL_false_positives_vs_reference": 9,
+          "CAL_false_negatives_vs_reference": 3,
+          "net_CAL_count_difference": 6
+        }
+      },
+      "human_contested": {
+        "n": 118,
+        "correct": 89,
+        "kappa": 0.5360629067245118,
+        "raw_agreement": 0.7542372881355932,
+        "chance_agreement": 0.4702671646078713,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 56,
+            "CAL": 17,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 6,
+            "CAL": 28,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 5,
+            "CAL": 0,
+            "FLAG": 5
+          }
+        },
+        "reference_distribution": {
+          "ASM": 74,
+          "CAL": 34,
+          "FLAG": 10
+        },
+        "predicted_distribution": {
+          "ASM": 67,
+          "CAL": 45,
+          "FLAG": 6
+        },
+        "per_class": {
+          "ASM": {
+            "support": 74,
+            "predicted": 67,
+            "tp": 56,
+            "fp": 11,
+            "fn": 18,
+            "precision": 0.835820895522388,
+            "recall": 0.7567567567567568,
+            "f1": 0.7943262411347518
+          },
+          "CAL": {
+            "support": 34,
+            "predicted": 45,
+            "tp": 28,
+            "fp": 17,
+            "fn": 6,
+            "precision": 0.6222222222222222,
+            "recall": 0.8235294117647058,
+            "f1": 0.7088607594936709
+          },
+          "FLAG": {
+            "support": 10,
+            "predicted": 6,
+            "tp": 5,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.8333333333333334,
+            "recall": 0.5,
+            "f1": 0.625
+          }
+        },
+        "macro_f1": 0.7093956668761409,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 17,
+          "human_CAL_model_ASM": 6,
+          "CAL_false_positives_vs_reference": 17,
+          "CAL_false_negatives_vs_reference": 6,
+          "net_CAL_count_difference": 11
+        }
+      }
+    },
+    "Open-weight panel": {
+      "all": {
+        "n": 470,
+        "correct": 423,
+        "kappa": 0.6333123070283193,
+        "raw_agreement": 0.9,
+        "chance_agreement": 0.7272883657763693,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 373,
+            "CAL": 32,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 9,
+            "CAL": 42,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 4,
+            "CAL": 1,
+            "FLAG": 8
+          }
+        },
+        "reference_distribution": {
+          "ASM": 406,
+          "CAL": 51,
+          "FLAG": 13
+        },
+        "predicted_distribution": {
+          "ASM": 386,
+          "CAL": 75,
+          "FLAG": 9
+        },
+        "per_class": {
+          "ASM": {
+            "support": 406,
+            "predicted": 386,
+            "tp": 373,
+            "fp": 13,
+            "fn": 33,
+            "precision": 0.966321243523316,
+            "recall": 0.9187192118226601,
+            "f1": 0.9419191919191919
+          },
+          "CAL": {
+            "support": 51,
+            "predicted": 75,
+            "tp": 42,
+            "fp": 33,
+            "fn": 9,
+            "precision": 0.56,
+            "recall": 0.8235294117647058,
+            "f1": 0.6666666666666666
+          },
+          "FLAG": {
+            "support": 13,
+            "predicted": 9,
+            "tp": 8,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.8888888888888888,
+            "recall": 0.6153846153846154,
+            "f1": 0.7272727272727273
+          }
+        },
+        "macro_f1": 0.7786195286195285,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 32,
+          "human_CAL_model_ASM": 9,
+          "CAL_false_positives_vs_reference": 33,
+          "CAL_false_negatives_vs_reference": 9,
+          "net_CAL_count_difference": 24
+        }
+      },
+      "human_unanimous": {
+        "n": 352,
+        "correct": 340,
+        "kappa": 0.7444955238325672,
+        "raw_agreement": 0.9659090909090909,
+        "chance_agreement": 0.8665741219008265,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 321,
+            "CAL": 11,
+            "FLAG": 0
+          },
+          "CAL": {
+            "ASM": 1,
+            "CAL": 16,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 0,
+            "CAL": 0,
+            "FLAG": 3
+          }
+        },
+        "reference_distribution": {
+          "ASM": 332,
+          "CAL": 17,
+          "FLAG": 3
+        },
+        "predicted_distribution": {
+          "ASM": 322,
+          "CAL": 27,
+          "FLAG": 3
+        },
+        "per_class": {
+          "ASM": {
+            "support": 332,
+            "predicted": 322,
+            "tp": 321,
+            "fp": 1,
+            "fn": 11,
+            "precision": 0.9968944099378882,
+            "recall": 0.9668674698795181,
+            "f1": 0.981651376146789
+          },
+          "CAL": {
+            "support": 17,
+            "predicted": 27,
+            "tp": 16,
+            "fp": 11,
+            "fn": 1,
+            "precision": 0.5925925925925926,
+            "recall": 0.9411764705882353,
+            "f1": 0.7272727272727273
+          },
+          "FLAG": {
+            "support": 3,
+            "predicted": 3,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "macro_f1": 0.9029747011398387,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 11,
+          "human_CAL_model_ASM": 1,
+          "CAL_false_positives_vs_reference": 11,
+          "CAL_false_negatives_vs_reference": 1,
+          "net_CAL_count_difference": 10
+        }
+      },
+      "human_contested": {
+        "n": 118,
+        "correct": 83,
+        "kappa": 0.4490394877267876,
+        "raw_agreement": 0.7033898305084746,
+        "chance_agreement": 0.46164895145073254,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 52,
+            "CAL": 21,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 8,
+            "CAL": 26,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 4,
+            "CAL": 1,
+            "FLAG": 5
+          }
+        },
+        "reference_distribution": {
+          "ASM": 74,
+          "CAL": 34,
+          "FLAG": 10
+        },
+        "predicted_distribution": {
+          "ASM": 64,
+          "CAL": 48,
+          "FLAG": 6
+        },
+        "per_class": {
+          "ASM": {
+            "support": 74,
+            "predicted": 64,
+            "tp": 52,
+            "fp": 12,
+            "fn": 22,
+            "precision": 0.8125,
+            "recall": 0.7027027027027027,
+            "f1": 0.7536231884057971
+          },
+          "CAL": {
+            "support": 34,
+            "predicted": 48,
+            "tp": 26,
+            "fp": 22,
+            "fn": 8,
+            "precision": 0.5416666666666666,
+            "recall": 0.7647058823529411,
+            "f1": 0.6341463414634146
+          },
+          "FLAG": {
+            "support": 10,
+            "predicted": 6,
+            "tp": 5,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.8333333333333334,
+            "recall": 0.5,
+            "f1": 0.625
+          }
+        },
+        "macro_f1": 0.6709231766230705,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 21,
+          "human_CAL_model_ASM": 8,
+          "CAL_false_positives_vs_reference": 22,
+          "CAL_false_negatives_vs_reference": 8,
+          "net_CAL_count_difference": 14
+        }
+      }
+    },
+    "Frontier panel": {
+      "all": {
+        "n": 470,
+        "correct": 430,
+        "kappa": 0.6858761215726243,
+        "raw_agreement": 0.9148936170212766,
+        "chance_agreement": 0.7290674513354459,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 377,
+            "CAL": 28,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 5,
+            "CAL": 46,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 5,
+            "CAL": 1,
+            "FLAG": 7
+          }
+        },
+        "reference_distribution": {
+          "ASM": 406,
+          "CAL": 51,
+          "FLAG": 13
+        },
+        "predicted_distribution": {
+          "ASM": 387,
+          "CAL": 75,
+          "FLAG": 8
+        },
+        "per_class": {
+          "ASM": {
+            "support": 406,
+            "predicted": 387,
+            "tp": 377,
+            "fp": 10,
+            "fn": 29,
+            "precision": 0.9741602067183462,
+            "recall": 0.9285714285714286,
+            "f1": 0.9508196721311475
+          },
+          "CAL": {
+            "support": 51,
+            "predicted": 75,
+            "tp": 46,
+            "fp": 29,
+            "fn": 5,
+            "precision": 0.6133333333333333,
+            "recall": 0.9019607843137255,
+            "f1": 0.7301587301587301
+          },
+          "FLAG": {
+            "support": 13,
+            "predicted": 8,
+            "tp": 7,
+            "fp": 1,
+            "fn": 6,
+            "precision": 0.875,
+            "recall": 0.5384615384615384,
+            "f1": 0.6666666666666666
+          }
+        },
+        "macro_f1": 0.7825483563188481,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 28,
+          "human_CAL_model_ASM": 5,
+          "CAL_false_positives_vs_reference": 29,
+          "CAL_false_negatives_vs_reference": 5,
+          "net_CAL_count_difference": 24
+        }
+      },
+      "human_unanimous": {
+        "n": 352,
+        "correct": 342,
+        "kappa": 0.7690894778273417,
+        "raw_agreement": 0.9715909090909091,
+        "chance_agreement": 0.8769692665289256,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 324,
+            "CAL": 8,
+            "FLAG": 0
+          },
+          "CAL": {
+            "ASM": 0,
+            "CAL": 17,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 2,
+            "CAL": 0,
+            "FLAG": 1
+          }
+        },
+        "reference_distribution": {
+          "ASM": 332,
+          "CAL": 17,
+          "FLAG": 3
+        },
+        "predicted_distribution": {
+          "ASM": 326,
+          "CAL": 25,
+          "FLAG": 1
+        },
+        "per_class": {
+          "ASM": {
+            "support": 332,
+            "predicted": 326,
+            "tp": 324,
+            "fp": 2,
+            "fn": 8,
+            "precision": 0.9938650306748467,
+            "recall": 0.9759036144578314,
+            "f1": 0.9848024316109423
+          },
+          "CAL": {
+            "support": 17,
+            "predicted": 25,
+            "tp": 17,
+            "fp": 8,
+            "fn": 0,
+            "precision": 0.68,
+            "recall": 1.0,
+            "f1": 0.8095238095238095
+          },
+          "FLAG": {
+            "support": 3,
+            "predicted": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          }
+        },
+        "macro_f1": 0.764775413711584,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 8,
+          "human_CAL_model_ASM": 0,
+          "CAL_false_positives_vs_reference": 8,
+          "CAL_false_negatives_vs_reference": 0,
+          "net_CAL_count_difference": 8
+        }
+      },
+      "human_contested": {
+        "n": 118,
+        "correct": 88,
+        "kappa": 0.536649214659686,
+        "raw_agreement": 0.7457627118644068,
+        "chance_agreement": 0.45130709566216604,
+        "confusion_rows_human_columns_model": {
+          "ASM": {
+            "ASM": 53,
+            "CAL": 20,
+            "FLAG": 1
+          },
+          "CAL": {
+            "ASM": 5,
+            "CAL": 29,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ASM": 3,
+            "CAL": 1,
+            "FLAG": 6
+          }
+        },
+        "reference_distribution": {
+          "ASM": 74,
+          "CAL": 34,
+          "FLAG": 10
+        },
+        "predicted_distribution": {
+          "ASM": 61,
+          "CAL": 50,
+          "FLAG": 7
+        },
+        "per_class": {
+          "ASM": {
+            "support": 74,
+            "predicted": 61,
+            "tp": 53,
+            "fp": 8,
+            "fn": 21,
+            "precision": 0.8688524590163934,
+            "recall": 0.7162162162162162,
+            "f1": 0.7851851851851852
+          },
+          "CAL": {
+            "support": 34,
+            "predicted": 50,
+            "tp": 29,
+            "fp": 21,
+            "fn": 5,
+            "precision": 0.58,
+            "recall": 0.8529411764705882,
+            "f1": 0.6904761904761905
+          },
+          "FLAG": {
+            "support": 10,
+            "predicted": 7,
+            "tp": 6,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.8571428571428571,
+            "recall": 0.6,
+            "f1": 0.7058823529411765
+          }
+        },
+        "macro_f1": 0.7271812428675174,
+        "CAL_direction": {
+          "human_ASM_model_CAL": 20,
+          "human_CAL_model_ASM": 5,
+          "CAL_false_positives_vs_reference": 21,
+          "CAL_false_negatives_vs_reference": 5,
+          "net_CAL_count_difference": 16
+        }
+      }
+    }
+  },
+  "panel_agreement": {
+    "n": 470,
+    "correct": 447,
+    "kappa": 0.8357667005970738,
+    "raw_agreement": 0.951063829787234,
+    "chance_agreement": 0.7020325939339067,
+    "confusion_rows_human_columns_model": {
+      "ASM": {
+        "ASM": 375,
+        "CAL": 9,
+        "FLAG": 2
+      },
+      "CAL": {
+        "ASM": 9,
+        "CAL": 66,
+        "FLAG": 0
+      },
+      "FLAG": {
+        "ASM": 3,
+        "CAL": 0,
+        "FLAG": 6
+      }
+    },
+    "reference_distribution": {
+      "ASM": 386,
+      "CAL": 75,
+      "FLAG": 9
+    },
+    "predicted_distribution": {
+      "ASM": 387,
+      "CAL": 75,
+      "FLAG": 8
+    },
+    "per_class": {
+      "ASM": {
+        "support": 386,
+        "predicted": 387,
+        "tp": 375,
+        "fp": 12,
+        "fn": 11,
+        "precision": 0.9689922480620154,
+        "recall": 0.9715025906735751,
+        "f1": 0.9702457956015524
+      },
+      "CAL": {
+        "support": 75,
+        "predicted": 75,
+        "tp": 66,
+        "fp": 9,
+        "fn": 9,
+        "precision": 0.88,
+        "recall": 0.88,
+        "f1": 0.88
+      },
+      "FLAG": {
+        "support": 9,
+        "predicted": 8,
+        "tp": 6,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.75,
+        "recall": 0.6666666666666666,
+        "f1": 0.7058823529411765
+      }
+    },
+    "macro_f1": 0.8520427161809097,
+    "CAL_direction": {
+      "human_ASM_model_CAL": 9,
+      "human_CAL_model_ASM": 9,
+      "CAL_false_positives_vs_reference": 9,
+      "CAL_false_negatives_vs_reference": 9,
+      "net_CAL_count_difference": 0
+    }
+  },
+  "reconstruction": {
+    "model_available_vote_counts": {
+      "Qwen": {
+        "3": 470
+      },
+      "Nemotron": {
+        "3": 470
+      },
+      "Gemma": {
+        "1": 2,
+        "3": 468
+      },
+      "ChatGPT": {
+        "3": 470
+      },
+      "Gemini": {
+        "3": 470
+      },
+      "Opus 4.6": {
+        "3": 470
+      }
+    },
+    "model_ties": {
+      "Qwen": 0,
+      "Nemotron": 2,
+      "Gemma": 0,
+      "ChatGPT": 0,
+      "Gemini": 0,
+      "Opus 4.6": 0
+    },
+    "panel_three_way_ties": {
+      "Open-weight panel": 2,
+      "Frontier panel": 1
+    },
+    "saved_model_mismatches": 0,
+    "saved_panel_mismatches": 0
+  }
+}

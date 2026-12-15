@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the preprint by Kihyun Na and Injung Kim (arXiv:2611.07489). The MIT license applies to the code. See LICENSE.md for data terms."
+type: software
+title: ReviewMap
+repository-code: "https://github.com/Levinna/ReviewMap"
+license: MIT
+authors:
+  - family-names: Na
+    given-names: Kihyun
+    orcid: "https://orcid.org/0009-0001-3827-5371"
+preferred-citation:
+  type: unpublished
+  title: "ReviewMap: Mapping Evaluative Acts and Automation Boundaries in Peer-Review Comments"
+  authors:
+    - family-names: Na
+      given-names: Kihyun
+      orcid: "https://orcid.org/0009-0001-3827-5371"
+    - family-names: Kim
+      given-names: Injung
+      orcid: "https://orcid.org/0000-0003-4439-6097"
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2611.07489"
+  url: "https://arxiv.org/abs/2611.07489"

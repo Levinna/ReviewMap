@@ -1,0 +1,27 @@
+# Python environment and caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local credentials and editor files
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+id_rsa
+id_ed25519
+.DS_Store
+*.swp
+*.swo
+
+# Optional local execution directories; released Data/ remains tracked.
+/generated/
+/local_runs/
+/local_corpus/
+/checkpoints/

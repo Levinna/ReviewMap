@@ -1,0 +1,191 @@
+{
+  "schema": "reviewmap-data-provenance-v1",
+  "source": "Public ICLR 2026 submissions and reviews on OpenReview. Paper identifiers and venue-assigned reviewer pseudonyms are retained.",
+  "partition": {
+    "main": {
+      "papers": 500,
+      "comments": 17654,
+      "reviewer_paper_instances": 1955,
+      "parts": {
+        "main": 150,
+        "batch2": 350
+      }
+    },
+    "development": {
+      "papers": 12,
+      "comments": 470,
+      "reviewer_paper_instances": 47
+    }
+  },
+  "conditions": {
+    "main": "Reviewer score and confidence headers supplied.",
+    "sensitivity": "The same 500 paper inputs with score and confidence headers jointly removed; other prompt content and expected comment identifiers match."
+  },
+  "generation": {
+    "temperature": 0.6,
+    "main_runner_max_tokens": {
+      "qwen": 16000,
+      "nemotron": 20000,
+      "gemma": 4000
+    },
+    "main_recorded_retries_14000": {
+      "qwen_paper_runs": 57,
+      "nemotron_paper_runs": 43,
+      "gemma_paper_runs": 4
+    },
+    "main_recorded_additional_nemotron_retries_20000": 10,
+    "removal_max_tokens": 16000,
+    "header_removal_runs": "The comparison uses three runs per model. Qwen and Gemma were run for this comparison; Nemotron uses previously collected sequential runs under the same header-removal condition.",
+    "limitation": "Complete main per-request generation histories are unavailable; conditions differ in generation settings/history and do not isolate a causal score effect.",
+    "checkpoint_precision": {
+      "dtype": "bfloat16",
+      "quantization": null,
+      "evidence": "Archived serving logs for main recovery and header removal; Nemotron logs an unquantized MoE backend."
+    },
+    "checkpoints": {
+      "qwen": "Qwen/Qwen3.5-27B",
+      "nemotron": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "gemma": "google/gemma-4-31b-it"
+    },
+    "server_generation_defaults": {
+      "top_p": {
+        "qwen": 0.95,
+        "nemotron": 0.95,
+        "gemma": 0.95
+      },
+      "top_k": {
+        "qwen": 20,
+        "nemotron": "no model-specific override recorded",
+        "gemma": 64
+      },
+      "scope": "Inherited from model generation configuration; the archived client overrides temperature and max_tokens but sends no top_p or top_k."
+    },
+    "application_attempt_limit": 3,
+    "header_removal_server_seeds": {
+      "qwen": 20260922,
+      "gemma": 20260923,
+      "nemotron": 0
+    },
+    "header_removal_environment": {
+      "vllm": "0.21.0",
+      "torch": "2.11.0",
+      "transformers": "5.8.1",
+      "flashinfer-python": "0.6.8.post1",
+      "openai": "2.30.0",
+      "scope": "Recorded header-removal environment; not a complete snapshot for every original main run."
+    }
+  },
+  "original_act_reference": "Data/reference/original_acts.jsonl retains only the 17,654 expected keys and final act labels from the original aggregation, for checking unchanged final acts.",
+  "prompt_input_sha256": {
+    "main": {
+      "papers.jsonl": "fc0e2f20a0f521e5bc50c18806b29aecfca24a8cc6f9bab10a0e90bab0fab489",
+      "reviews_metadata.jsonl": "5d0fc16b85df9645b50542b57ec27783de8f9514ec9f425ab6ee1959b9f8d023",
+      "segmented_comments.jsonl": "950e4026c04d0a44c50e63e55606a864de6b5d027bea9b16bebc23a280e63d1d"
+    },
+    "batch2": {
+      "papers.jsonl": "ada330e9d834f2aeacf5bcc4bf3da9392ac98b2f2e79bda6db337fa2b6bd00c7",
+      "reviews_metadata.jsonl": "798de35efd8748fc6572964ea17e9f0960f67fbc75dbb1c498736e9971f815f9",
+      "segmented_comments.jsonl": "be67663ca30b01bcc678f3ddf0c719d92fe0ac25612cd16301deb417971a72bd"
+    },
+    "dev": {
+      "papers.jsonl": "ca22a11e2c881e06a7a8460842950a7328c2268bc350f7cbedcf706557a0fd86",
+      "reviews_metadata.jsonl": "c4204f7595c034159fc123ad8b9eb028c586df4ca9529831d7c503b45ef773ce",
+      "segmented_comments.jsonl": "4065c7ee8c29baf0075b6f9e5cdd471633beaba950e97aa07ed3bce02df49324"
+    }
+  },
+  "development_export": {
+    "expected_comments": 470,
+    "human_annotators": 5,
+    "human_labels": 2350,
+    "all_human_labels_match_source_sheets": true,
+    "model_columns": "Six models, three run columns per model; null marks missing expected items.",
+    "missing_expected_model_rows": {
+      "Gemma": {
+        "run_1": [
+          [
+            "zcAwK50ft0",
+            "sTDw_S1"
+          ],
+          [
+            "zcAwK50ft0",
+            "sTDw_W1"
+          ]
+        ],
+        "run_3": [
+          [
+            "zcAwK50ft0",
+            "sTDw_S1"
+          ],
+          [
+            "zcAwK50ft0",
+            "sTDw_W1"
+          ]
+        ]
+      }
+    },
+    "excluded_extra_model_rows": {
+      "Qwen_run_3": [
+        [
+          "VYLwMvhdXI",
+          "c46P_W5"
+        ]
+      ]
+    },
+    "other_models": "The remaining model runs cover all expected development keys without extra keys.",
+    "source_duplicate_rows": 0,
+    "saved_vote_reconstruction": "Saved model and panel votes agree with the stated deterministic Level-1 rules."
+  },
+  "reproduction_boundary": {
+    "fixed_inputs": "Released corpus partitions, archived raw reviews, segmented comments, and saved annotations.",
+    "included": "Public OpenReview collection, historical sampling profiles, batch-specific segmentation, prompt construction, optional annotation client, aggregation, validation, and analysis.",
+    "offline_reproduction": "Archived raw reviews regenerate all released segmented comments byte for byte. Reported model analyses continue to use the fixed segmented inputs and saved outputs.",
+    "not_archived": "The original full eligible sampling population and its API return order. Exact historical sample selection cannot be reconstructed from seed 42 alone.",
+    "live_collection": "Optional collection revisits fixed paper IDs or captures a new sampling population; current text, scores, decisions, and availability may differ."
+  },
+  "preprocessing": {
+    "paper_manifest": "Data/corpus_manifest.json",
+    "main_construction": "Initial 150 papers plus an additional 350 papers; both sampling stages use seed 42.",
+    "sampling_profiles": {
+      "main150": {
+        "target": 150,
+        "accept_target": 58,
+        "reject_target": 92,
+        "minimum_per_area_decision_cell": 1,
+        "minimum_per_area_total": 3,
+        "seed": 42,
+        "exclude": "No development exclusion in the archived initial sampling routine; the documented fresh-sampling example adds it to keep the development set separate."
+      },
+      "batch2": {
+        "target": 350,
+        "accept_target": 136,
+        "reject_target": 214,
+        "minimum_per_area_decision_cell": 3,
+        "minimum_per_area_total": 3,
+        "seed": 42,
+        "exclude": "Initial main and development paper IDs"
+      },
+      "development": {
+        "selection": "Fixed list of 12 paper IDs"
+      }
+    },
+    "population_order": "Historical routines preserve the candidate order within each stratum and use seeded random sampling. The original API population/order was not saved.",
+    "segmentation_profiles": {
+      "main": "Initial parser with leading text before list markers retained.",
+      "batch2": "Additional-batch parser with its original leading-text handling preserved.",
+      "dev": "Same effective segmentation/filtering functions as the initial parser."
+    },
+    "offline_verified_comments": {
+      "main": 5336,
+      "batch2": 12318,
+      "dev": 470
+    },
+    "analysis_inputs": "All reported analyses use the released segmented comments, saved human or model annotations, and final labels. The CPU reproduction command computes the numerical summaries from those inputs.",
+    "collection_export": "Paper metadata and official-review Strengths/Weaknesses/Questions with score/confidence metadata and public reviewer pseudonyms. No discussion threads, author replies, AC records, or full paper PDFs are exported.",
+    "collection_authentication": {
+      "historical": "Original collection used openreview.api.OpenReviewClient with OPENREVIEW_USERNAME and OPENREVIEW_PASSWORD environment variables.",
+      "released": "The documented collection commands use --authenticate with the official client and environment variables. The flag is optional in the CLI. Credentials and account metadata are not exported.",
+      "public_scope": "Authenticated collection requires explicit everyone readership for papers and official reviews.",
+      "dependency": "The collector uses openreview-py 2.2.0. The package version used for the original collection was not recorded."
+    }
+  }
+}
