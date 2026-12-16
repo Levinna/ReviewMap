@@ -174,7 +174,7 @@ def main():
     try:
         source = {'kind': 'review-sections-jsonl', 'sha256': file_sha256(args.input)}
         with args.input.open(encoding='utf-8') as stream:
-            report = write_corpus(args.output, read_sections(stream), provenance=dict(parser='review-sections-v1', source=source))
+            report = write_corpus(args.output, read_sections(stream), provenance=dict(parser='review-sections-v2', source=source))
     except (ValueError, OSError) as exc:
         parser.exit(1, f'{exc}\n')
     print(json.dumps(report['rows']))

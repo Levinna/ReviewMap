@@ -60,7 +60,7 @@ def write_year(output, year, *, limit=None, forum_id=None, notes_file=None, auth
             source = {'kind': 'notes-export', 'sha256': file_sha256(Path(notes_file))}
         forums = iter_forums(year, **options)
         records = (normalize_forum(year, note) for note in forums)
-        provenance = dict(parser='iclr-fields-v2', year_profile=asdict(profile), source=source,
+        provenance = dict(parser='iclr-fields-v3', year_profile=asdict(profile), source=source,
                           forum_id=forum_id, submission_limit=limit)
         try:
             return write_corpus(output / str(year), records, provenance=provenance, reviewed_papers=reviewed_papers)

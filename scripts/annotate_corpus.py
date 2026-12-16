@@ -9,50 +9,20 @@ from http.client import HTTPException
 import json
 import os
 from pathlib import Path
-import re
 import sys
 
 if __package__:
     from . import chat_annotation
-    from .build_prompts import load_jsonl
-    from .corpus_adapter import segment_inventory_sha256
+    from .chat_annotation import corpus_provenance, prepared_provenance
+    from .corpus_adapter import file_sha256, segment_inventory_sha256
 else:
     import chat_annotation
-    from build_prompts import load_jsonl
-    from corpus_adapter import segment_inventory_sha256
+    from chat_annotation import corpus_provenance, prepared_provenance
+    from corpus_adapter import file_sha256, segment_inventory_sha256
 
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
-
-
-def corpus_provenance(settings, path):
-    """Select the portable corpus identifiers recorded by batch and chat workflows."""
-    if not isinstance(settings, dict):
-        raise ValueError(f"{path} must contain an object")
-    fields = {}
-    if "headers" in settings:
-        if settings["headers"] not in ("include", "remove"):
-            raise ValueError(f"{path}: headers must be include or remove")
-        fields["headers"] = settings["headers"]
-    if "segment_inventory_sha256" in settings:
-        fingerprint = settings["segment_inventory_sha256"]
-        if not isinstance(fingerprint, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", fingerprint):
-            raise ValueError(f"{path}: segment_inventory_sha256 must be a 64-digit hexadecimal SHA-256 digest")
-        fields["segment_inventory_sha256"] = fingerprint.lower()
-    return fields
-
-
-def prepared_provenance(directory):
-    settings = directory / "run_settings.json"
-    if not settings.exists():
-        return {}
-    fields = corpus_provenance(json.loads(settings.read_bytes()), settings)
-    comments = directory / "segmented_comments.jsonl"
-    if "segment_inventory_sha256" in fields and comments.exists():
-        if segment_inventory_sha256(load_jsonl(comments)) != fields["segment_inventory_sha256"]:
-            raise ValueError(f"{comments} does not match segment_inventory_sha256 in {settings}")
-    return fields
 
 
 def inventory(directory):
@@ -117,17 +87,26 @@ def check_run(output, condition, papers, inventory_digest=None):
         state["segment_inventory_sha256"] = inventory_digest
     if path.exists():
         previous = json.loads(path.read_text(encoding="utf-8"))
-        # Older receipts identify papers by prompt hash. Preserve that historical record on resume.
-        if isinstance(previous, dict) and "segment_inventory_sha256" not in previous:
-            state.pop("segment_inventory_sha256", None)
+        if isinstance(previous, dict):
+            # The merged file is rebuilt from verified paper attempts on every resume.
+            previous.pop("codings_sha256", None)
+            # Older receipts identify papers by prompt hash. Preserve that historical record on resume.
+            if "segment_inventory_sha256" not in previous:
+                state.pop("segment_inventory_sha256", None)
         if previous != state:
             raise ValueError(f"Prompts or run settings differ from {path}. Use a new output directory.")
-        return
+        return state
     staging = output / ".corpus_run.tmp"
     if any(item.name not in {".corpus.lock", staging.name} for item in output.iterdir()):
         raise ValueError(f"Choose an empty output directory or resume a directory with {path.name}")
+    write_run(output, state)
+    return state
+
+
+def write_run(output, state):
+    staging = output / ".corpus_run.tmp"
     staging.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    staging.replace(path)
+    staging.replace(output / "corpus_run.json")
 
 
 def verified_codings(path, paper, condition, prompt_path):
@@ -240,8 +219,9 @@ def write_status(output, data):
     stage.replace(output / "corpus_status.json")
 
 
-def publish_cached(args, papers, condition, *, save_partial):
+def publish_cached(args, receipt, *, save_partial):
     """Assemble only verified papers in manifest order, without making a request."""
+    papers, condition = receipt["papers"], receipt["condition"]
     final = args.output / "all_codings.jsonl"
     partial = args.output / "partial_codings.jsonl"
     stage = args.output / ".all_codings.partial"
@@ -278,6 +258,7 @@ def publish_cached(args, papers, condition, *, save_partial):
                 item["issue"] = issue
             summary["papers"].append(item)
     if summary["completed_papers"] == len(papers):
+        write_run(args.output, dict(receipt, codings_sha256=file_sha256(stage)))
         stage.replace(final)
         previous.unlink(missing_ok=True)
         partial.unlink(missing_ok=True)
@@ -285,6 +266,7 @@ def publish_cached(args, papers, condition, *, save_partial):
     else:
         if final.exists():
             final.replace(previous)
+        write_run(args.output, receipt)
         if save_partial:
             stage.replace(partial)
         else:
@@ -306,13 +288,13 @@ def run(args):
     with output_lock(args.output):
         if getattr(args, "save_partial", None) == "cached-only" and not (args.output / "corpus_run.json").is_file():
             raise ValueError("Cached-only recovery requires an existing corpus run")
-        check_run(args.output, condition, papers, provenance.get("segment_inventory_sha256"))
+        receipt = check_run(args.output, condition, papers, provenance.get("segment_inventory_sha256"))
         if not (args.output / "corpus_status.json").exists():
             write_status(args.output, dict(status="running", expected_papers=len(papers),
                                           expected_comments=sum(p["num_comments"] for p in papers)))
         partial_option = getattr(args, "save_partial", None)
         if partial_option == "cached-only":
-            return publish_cached(args, papers, condition, save_partial=True)
+            return publish_cached(args, receipt, save_partial=True)
         try:
             served_models = set()
             for index, paper in enumerate(papers, 1):
@@ -329,9 +311,9 @@ def run(args):
                                      "Pin the model and start a new output directory.")
                 served_models.update(models)
         except (OSError, KeyError, ValueError, IndexError, TypeError, HTTPException, KeyboardInterrupt):
-            publish_cached(args, papers, condition, save_partial=bool(partial_option))
+            publish_cached(args, receipt, save_partial=bool(partial_option))
             raise
-        output = publish_cached(args, papers, condition, save_partial=bool(partial_option))
+        output = publish_cached(args, receipt, save_partial=bool(partial_option))
         if output.name != "all_codings.jsonl":
             raise ValueError(f"Corpus verification is incomplete. See {args.output / 'corpus_status.json'}")
         return output

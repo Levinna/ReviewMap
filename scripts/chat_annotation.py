@@ -16,8 +16,12 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 if __package__:
+    from .build_prompts import load_jsonl, make_unique_id
+    from .corpus_adapter import segment_inventory_sha256
     from .run_annotation import parse_claims, strip_thinking
 else:
+    from build_prompts import load_jsonl, make_unique_id
+    from corpus_adapter import segment_inventory_sha256
     from run_annotation import parse_claims, strip_thinking
 
 
@@ -45,6 +49,56 @@ def parse_prompt(prompt_bytes):
         if not isinstance(prompt[name], str) or not prompt[name].strip():
             raise ValueError(f"Missing prompt field {name}")
     return prompt
+
+
+def corpus_provenance(settings, path):
+    """Select the portable corpus identifiers recorded by batch and chat workflows."""
+    if not isinstance(settings, dict):
+        raise ValueError(f"{path} must contain an object")
+    fields = {}
+    if "headers" in settings:
+        if settings["headers"] not in ("include", "remove"):
+            raise ValueError(f"{path}: headers must be include or remove")
+        fields["headers"] = settings["headers"]
+    if "segment_inventory_sha256" in settings:
+        fingerprint = settings["segment_inventory_sha256"]
+        if not isinstance(fingerprint, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", fingerprint):
+            raise ValueError(f"{path}: segment_inventory_sha256 must be a 64-digit hexadecimal SHA-256 digest")
+        fields["segment_inventory_sha256"] = fingerprint.lower()
+    return fields
+
+
+def prepared_provenance(directory, *, prompt=None, prompt_sha256=None):
+    """Verify the prepared inventory and narrow it to the requested paper for single runs."""
+    settings = directory / "run_settings.json"
+    if not settings.exists():
+        return {}
+    fields = corpus_provenance(json.loads(settings.read_bytes()), settings)
+    comments = directory / "segmented_comments.jsonl"
+    if "segment_inventory_sha256" not in fields or (prompt is None and not comments.exists()):
+        return fields
+    rows = load_jsonl(comments)
+    if segment_inventory_sha256(rows) != fields["segment_inventory_sha256"]:
+        raise ValueError(f"{comments} does not match segment_inventory_sha256 in {settings}")
+    if prompt is None:
+        return fields
+
+    manifest = directory / "manifest.json"
+    entries = json.loads(manifest.read_bytes())
+    if not isinstance(entries, list) or not all(isinstance(entry, dict) for entry in entries):
+        raise ValueError(f"{manifest}: expected a list of prepared prompts")
+    pid = prompt["paper_id"]
+    matches = [entry for entry in entries if entry.get("paper_id") == pid]
+    if len(matches) != 1 or matches[0].get("num_comments") != prompt["num_comments"]:
+        raise ValueError(f"{manifest}: unexpected or repeated ID or incorrect comment count for {pid!r}")
+    if matches[0].get("sha256") != prompt_sha256:
+        raise ValueError(f"{manifest}: prompt SHA-256 differs for {pid!r}")
+    selected = [row for row in rows if row["paper_id"] == pid]
+    ids = Counter(make_unique_id(row["reviewer_id"], row["comment_id"]) for row in selected)
+    if ids != Counter(prompt["expected_comment_ids"]):
+        raise ValueError(f"{comments}: segment IDs differ from the prompt for {pid!r}")
+    fields["segment_inventory_sha256"] = segment_inventory_sha256(selected)
+    return fields
 
 
 def combined_message(prompt):
@@ -273,9 +327,14 @@ def fetch_reply(args, messages, output_format=None):
 
 
 def run(args, *, prompt_bytes=None):
-    if prompt_bytes is None:
+    # Batch callers verify the whole inventory once and supply the exact bytes.
+    from_file = prompt_bytes is None
+    if from_file:
         prompt_bytes = args.prompt.read_bytes()
     prompt = parse_prompt(prompt_bytes)
+    prompt_sha256 = hashlib.sha256(prompt_bytes).hexdigest()
+    prepared = (prepared_provenance(args.prompt.resolve().parent, prompt=prompt, prompt_sha256=prompt_sha256)
+                if from_file else {})
     args.output.mkdir(parents=True, exist_ok=False)
     if args.command == "export":
         for role in ("system", "user"):
@@ -285,8 +344,8 @@ def run(args, *, prompt_bytes=None):
     messages = [{"role": role, "content": prompt[f"{role}_message"]} for role in ("system", "user")]
     provenance = dict(paper_id=prompt["paper_id"], model=args.model, model_revision=args.model_revision,
                       recorded_utc=datetime.now(timezone.utc).isoformat(),
-                      prompt_sha256=hashlib.sha256(prompt_bytes).hexdigest(),
-                      expected_comments=prompt["num_comments"], attempts=[])
+                      prompt_sha256=prompt_sha256, expected_comments=prompt["num_comments"], attempts=[],
+                      **prepared)
     status = args.output / "run.json"
 
     def save_status():

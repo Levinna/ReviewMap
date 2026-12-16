@@ -94,6 +94,36 @@ class IclrParserTest(unittest.TestCase):
         self.assertEqual(value[span['source_start']:span['source_end']], 'An overview.')
         self.assertEqual(raw[0]['source_fields']['review'], value)
 
+    def test_combined_and_unfamiliar_headings_end_only_the_paper_summary(self):
+        for label, prefix in [('Strengths and Weaknesses:', 'SW'), ('**Strengths and\r\nWeaknesses:**', 'SW'),
+                              ('### Strengths & Weaknesses', 'SW'), ('Pros/Cons:', 'SW'),
+                              ('Major concerns:', 'R'), ('Unusual review heading:', 'R'),
+                              ('**Further observations**', 'R'), ('## Technical issues', 'R')]:
+            with self.subTest(label=label):
+                value = ('Paper Summary: Recap only.\r\n\r\n' + label + '\r\n'
+                         '- Strong theory.\r\n- Low impact.\r\nQuestions:\r\n- What is the baseline?')
+                _, _, raw, rows = normalize_forum(2025, forum(review({'review': value})))
+                self.assertEqual([(r['comment_id'], r['comment_text']) for r in rows], [
+                    (prefix + '1', '- Strong theory.'), (prefix + '2', '- Low impact.'),
+                    ('Q1', '- What is the baseline?')])
+                span, = raw[0]['omitted_spans']
+                self.assertEqual(value[span['source_start']:span['source_end']], 'Recap only.')
+                for row in rows:
+                    self.assertEqual(value[row['source_start']:row['source_end']], row['comment_text'])
+
+    def test_summary_continuations_and_inline_headings(self):
+        value = ('Summary of the Paper:\nFirst paragraph.\nhttps://example.org\n\n'
+                 'The paper describes an approach to the following problem: scarcity.\n- Method: a model.\n'
+                 '~~~\nPros/Cons:\n~~~\n**Technical issues:** Evidence is missing.\n'
+                 'Strengths/Weaknesses: π is well estimated.')
+        _, _, raw, rows = normalize_forum(2025, forum(review({'review': value})))
+        self.assertEqual([(r['comment_id'], r['comment_text']) for r in rows], [
+            ('R1', 'Evidence is missing.'), ('SW1', 'π is well estimated.')])
+        self.assertEqual([value[s['source_start']:s['source_end']] for s in raw[0]['omitted_spans']],
+                         ['First paragraph.\nhttps://example.org',
+                          'The paper describes an approach to the following problem: scarcity.',
+                          '- Method: a model.\n~~~\nPros/Cons:\n~~~'])
+
     def test_combined_and_main_review_fields(self):
         for year, content, sections in (
                 (2022, {'main_review': 'Evidence here.', 'summary_of_the_paper': 'Only context.',

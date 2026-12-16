@@ -120,6 +120,11 @@ def classify_normalized(normalized, headers="remove", *, answer=None, args=None,
             archived = demo_answer()
             if headers != "include" or normalized != demo_normalized() or answer not in (None, archived):
                 raise ValueError("The saved demo applies only to the original example with headers included.")
+            prompt = chat_annotation.load_prompt(EXAMPLES / "demo_prompt.json")
+            if (prompt["paper_id"] != paper["paper_id"] or
+                    prompt["expected_comment_ids"] != [row["id"] for row in paper["comments"]] or
+                    any(row["comment_text"] not in prompt["user_message"] for row in paper["comments"])):
+                raise ValueError("The example comments differ from the saved demo prompt.")
             answer = archived
         if not isinstance(answer, str) or not answer.strip():
             raise ValueError("Supply a ReviewMap Markdown coding table.")

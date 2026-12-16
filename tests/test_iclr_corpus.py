@@ -16,6 +16,7 @@ class CorpusTest(unittest.TestCase):
             base = Path(tmp)
             fixture = ROOT / 'examples' / 'iclr2024.json'
             report = write_year(base, 2024, notes_file=fixture)
+            self.assertEqual(report['parser'], 'iclr-fields-v3')
             self.assertEqual(report['sections'], {'Strength': 1, 'Weakness': 1})
             self.assertEqual(len(report['source']['sha256']), 64)
             directory = base / '2024'

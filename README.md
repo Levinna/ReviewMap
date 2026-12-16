@@ -17,7 +17,7 @@ For a mixed comment, code the dominant act. If neither act can be assigned, use 
 
 **Where do models agree?** Across 17,654 comments on 500 ICLR 2026 papers, three open-weight models agreed more closely on the act (mean pairwise κ = .764) than on P1 (.577), P2 (.464) or grounding (.328). Each attribute comparison uses comments where both models selected the applicable act and gave a yes/no answer.
 
-On the [development set](Data/dev/validation/), the panel matched the five-annotator reference on 423 of 470 comments (κ = .633). Of the 75 comments the panel labeled CAL, 42 also received CAL in the reference. The app lets reviewers, authors and area chairs inspect each vote alongside the original comment and revise the coding.
+On the [development set](Data/dev/validation/), the panel and the five-annotator reference agreed on the act for 423 of 470 comments (κ = .633). Of the 75 comments the panel labeled CAL, 42 also received CAL in the reference. The app lets reviewers, authors and area chairs inspect each vote alongside the original comment and revise the coding.
 
 If you use ReviewMap, please cite Kihyun Na and Injung Kim, *ReviewMap: Mapping Evaluative Acts and Automation Boundaries in Peer-Review Comments* (2026). [arXiv:2611.07489](https://arxiv.org/abs/2611.07489) · [Citation metadata](CITATION.cff)
 
@@ -97,12 +97,10 @@ Set `prompts=local_runs/without-headers` and [check your selection](EXTENDING.md
 
 ## Try two comments offline
 
-These commands split a fictional review, build its prompt and import a saved model reply.
+Import the [saved Qwen reply](examples/demo_reply.md) with the [original prompt](examples/demo_prompt.json) for this fictional review.
 
 ```bash
-python3 scripts/iclr_corpus.py collect --year 2024 --all --notes-file examples/iclr2024.json --output local_corpus/demo
-python3 scripts/build_prompts.py --data-dir local_corpus/demo/2024 --guideline Data/guidelines/annotation_guideline.md --prompts-dir local_runs/demo-prompts
-python3 scripts/chat_annotation.py import --prompt local_runs/demo-prompts/paper_Demo2024.json --reply examples/demo_reply.md --model Qwen3-4B-Instruct-2507 --roles separate --output local_runs/demo-labels
+python3 scripts/chat_annotation.py import --prompt examples/demo_prompt.json --reply examples/demo_reply.md --model Qwen3-4B-Instruct-2507 --roles separate --output local_runs/demo-labels
 ```
 
 | Comment in the demo | Label in the saved reply |
@@ -112,7 +110,7 @@ python3 scripts/chat_annotation.py import --prompt local_runs/demo-prompts/paper
 
 The model marked the second comment `grounded = yes`. What evidence does the reviewer give? Compare the [grounding rule](Data/guidelines/annotation_guideline.md#7-cal-attribute) with the model’s note in `local_runs/demo-labels/all_codings.jsonl`.
 
-[Try your own model on the demo](docs/ICLR_YEARS.md#try-your-own-model-on-the-demo) using the prompt you just built.
+[Try your own model](docs/ICLR_YEARS.md#try-two-comments-offline) on the same two comments with the current grounding instructions.
 
 ## Reproduce the results
 

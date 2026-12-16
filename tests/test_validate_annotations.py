@@ -103,6 +103,18 @@ class ValidationTest(unittest.TestCase):
                                                            "mode": "manual", "model": "chat", "model_revision": "v2",
                                                            "headers": "remove"})
 
+    def test_compare_checks_merged_labels_but_not_partial_against_full_digest(self):
+        labels = self.write("all_codings", [dict(row, code="ASM") for row in self.comments])
+        partial = self.write("partial_codings", [dict(self.comments[0], code="ASM")])
+        labels.with_name("corpus_run.json").write_text(json.dumps({
+            "codings_sha256": sha256(labels.read_bytes()).hexdigest()
+        }))
+        validation.read_index(labels, {}, [])
+        validation.read_index(partial, {}, [])
+        labels.write_bytes(labels.read_bytes().replace(b'"ASM"', b'"CAL"', 1))
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            validation.read_index(labels, {}, [])
+
     def test_section_reordering_rebinds_ids_and_must_not_score(self):
         source = {"paper_id": "journal", "title": "Example", "abstract": "The gain persisted.",
                   "reviews": [{"reviewer_id": "A", "sections": {"Methods": "Show the baseline.",

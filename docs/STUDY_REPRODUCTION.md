@@ -30,7 +30,7 @@ The prompts exclude the full paper, the separate soundness rating and the accept
 
 The [second set of prompts](../Data/sensitivity/prompts/) omits both headers on the same 500 papers. Scores mentioned in review text remain visible. Each condition uses three runs per model across both corpus partitions. Retries count toward the original run.
 
-With `--data-dir`, the builder uses [file hashes](../Data/PROVENANCE.json) to recognize study inputs. Unchanged segments keep the study order. Edited segments use file order. Changes to any input file or the guideline select the instructions for new experiments. See `comment_order` and `model_instruction_profile` in `run_settings.json`.
+With `--data-dir`, the builder uses [file hashes](../Data/PROVENANCE.json) to recognize study inputs. Unchanged segments keep the study order. Edited segments use file order. Changes to the input files or guideline select the instructions for new experiments. Use `--guideline path/to/your.md` to keep the original intact. Check `comment_order` and `model_instruction_profile` in `run_settings.json`.
 
 ## Collection, sampling, and segmentation
 
@@ -112,7 +112,7 @@ The study used BF16 without quantization, temperature 0.6 and up to three attemp
 
 For some papers we retried the main request with a limit of 14,000 or 20,000 tokens. The [generation record](../Data/PROVENANCE.json) gives retry counts from the available main logs and lists software versions and server seeds for the runs without headers.
 
-Start one vLLM server in a separate terminal. Adjust the GPU IDs for your machine.
+Start one vLLM server in a separate terminal. Adjust GPU IDs and tensor parallelism for your hardware. For example, 120 billion BF16 parameters take about 240 GB for weights alone, before the KV cache and runtime overhead.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 vllm serve Qwen/Qwen3.5-27B --served-model-name qwen-3.5-27b --tensor-parallel-size 1 --gpu-memory-utilization 0.90 --max-model-len 30000 --max-num-seqs 256 --dtype bfloat16 --port 8001 --host 127.0.0.1

@@ -29,11 +29,14 @@ HEADINGS = {'strength': 'Strength', 'strengths': 'Strength', 'weakness': 'Weakne
             'weaknesses': 'Weakness', 'question': 'Question', 'questions': 'Question',
             'questions for the authors': 'Question', 'questions for authors': 'Question'}
 WEAKNESS_SUGGESTIONS = re.compile(r'weakness(?:es)?\s*(?:/|&|\band\b)\s*suggestions?')
+COMBINED = re.compile(r'(?:strengths?\s*(?:/|&|\band\b)\s*weakness(?:es)?|pros\s*(?:/|&|\band\b)\s*cons)')
+COMBINED_LABEL = re.compile(r'^[ \t#*_]*' + COMBINED.pattern + r'(?=[ \t#*_]*(?::|\r?$))', re.I | re.M)
 # A general heading ends any inferred Strength/Weakness/Question block.
 PAPER_SUMMARY = 'Paper Summary'
 GENERAL_HEADINGS = {'summary', 'review', 'review summary', 'summary of the review', 'comments',
                     'general comments', 'detailed comments', 'other comments', 'overall assessment',
-                    'overall', 'limitations', 'minor comments', 'major comments'}
+                    'overall', 'limitations', 'minor comments', 'major comments',
+                    'major concerns', 'minor concerns'}
 MARKDOWN_HEADING = re.compile(r'^\s*#{1,6}\s+')
 SCORES = ('rating', 'recommendation', 'overall_recommendation', 'overall_rating')
 CONFIDENCES = ('confidence', 'reviewer_confidence')
@@ -84,10 +87,11 @@ def numeric_header(fields, names):
     return None
 
 
-def review_heading(line, field_section):
+def review_heading(line, field_section, *, after_summary=False):
     """Return the section and the start of any text after an explicit heading."""
-    title, _, remainder = line.partition(':')
+    title, colon, remainder = line.partition(':')
     title = title.strip().strip('#').strip()
+    emphasized = any(title.startswith(mark) and title.endswith(mark) for mark in ('**', '__'))
     # A Markdown label can close before or after the colon: **Summary**: / **Summary:**
     for marker in ('**', '__', '*', '_'):
         if title.startswith(marker) and not title.endswith(marker) and remainder.startswith(marker):
@@ -98,10 +102,22 @@ def review_heading(line, field_section):
         section = PAPER_SUMMARY
     elif title in GENERAL_HEADINGS:
         section = field_section
+    elif COMBINED.fullmatch(title):
+        section = 'Strengths and Weaknesses'
     elif WEAKNESS_SUGGESTIONS.fullmatch(title):
         section = 'Weakness'
     else:
         section = HEADINGS.get(title)
+    # A new label must end the excluded summary even on an unfamiliar review form.
+    # Keep the form's own section and do not turn the label into a separate comment.
+    if section is None and after_summary and title and not BULLET.match(line):
+        # Plain inline labels are ambiguous. Limit them to short phrases and
+        # distinguish them from URLs and colons embedded in ordinary prose.
+        label = (colon and title[0].isalpha() and not remainder.startswith('//')
+                 and (not remainder.strip() or
+                      (len(title.split()) <= 6 and re.fullmatch(r"[\w \t/&()'’+,-]+", title))))
+        if MARKDOWN_HEADING.match(line) or emphasized or label:
+            section = field_section
     if section is not None:
         return section, len(line) - len(remainder.lstrip())
     return None
@@ -110,6 +126,11 @@ def review_heading(line, field_section):
 def spans(value, section):
     """Split list items (including nested items) and paragraphs, retaining preambles."""
     active_section, origin = section, 'field'
+    free_text = section in ('Review', 'Strengths and Weaknesses')
+    if free_text:
+        # Join wrapped labels such as "Strengths and\nWeaknesses" for recognition.
+        # One space per newline character keeps offsets into the original text valid.
+        value = COMBINED_LABEL.sub(lambda m: re.sub(r'[\r\n]', ' ', m[0]), value)
     start = end = None
     fence = None
     offset = 0
@@ -117,10 +138,9 @@ def spans(value, section):
         body = line.rstrip('\r\n')
         marker = FENCE.match(body)
         heading = None
-        if section in ('Review', 'Strengths and Weaknesses') and not fence:
-            heading = review_heading(body, section)
-        general_heading = (not heading and not fence and section in ('Review', 'Strengths and Weaknesses')
-                           and MARKDOWN_HEADING.match(body))
+        if free_text and not fence:
+            heading = review_heading(body, section, after_summary=active_section == PAPER_SUMMARY)
+        general_heading = not heading and not fence and free_text and MARKDOWN_HEADING.match(body)
         if not fence and (heading or general_heading or not body.strip() or BULLET.match(body)):
             if start is not None:
                 yield active_section, origin, start, end

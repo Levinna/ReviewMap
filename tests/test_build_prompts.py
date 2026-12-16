@@ -8,12 +8,16 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.build_prompts import CORPUS_FILES, load_jsonl, main, make_unique_id, prepare_prompts
+from scripts.build_prompts import (CORPUS_FILES, DEFAULT_GUIDELINE, build_human_sheet, build_user_message,
+                                   load_jsonl, main, make_unique_id, prepare_prompts)
 from scripts.corpus_adapter import segment_inventory_sha256
+from scripts.gui_coding import prepare_normalized
 from scripts.iclr_corpus import write_year
+from scripts.iclr_parse import normalize_forum
 
 
 class PrepareTest(unittest.TestCase):
@@ -56,7 +60,8 @@ class PrepareTest(unittest.TestCase):
             first = note['notes'][0]
             first['content']['title']['value'] += literal
             first['details']['directReplies'][0]['content']['strengths']['value'] += literal
-            note['notes'].append(dict(first, id='Unreviewed', forum='Unreviewed', details={'directReplies': []}))
+            note['notes'].append(dict(first, id='Unreviewed', forum='Unreviewed', details={'directReplies': []},
+                                      content={'title': 'No comments or abstract.'}))
             notes = root / 'notes.json'
             notes.write_text(json.dumps(note))
             write_year(root, 2024, notes_file=notes)
@@ -158,6 +163,7 @@ class PrepareTest(unittest.TestCase):
                 ([paper], [dict(review, paper_id='unknown')], [], 'unknown paper'),
                 ([paper], [], [comment], 'unknown review'),
                 ([paper], [review], [comment, comment], 'Duplicate prompt comment'),
+                ([dict(paper, paper_abstract=' \t\n')], [review], [comment], 'p: .*nonempty abstract'),
                 ([paper], [review], [dict(comment, comment_section='A|B')], 'section names'),
                 ([paper], [review], [dict(comment, comment_id='two words')], 'invalid local comment'),
                 ([paper], [review], [], 'No codable comments'),
@@ -173,6 +179,32 @@ class PrepareTest(unittest.TestCase):
                     self.assertFalse((root / 'sheets').exists())
             with self.assertRaises(SystemExit), redirect_stderr(StringIO()):
                 main(['--study-500', '--data-dir', str(corpus)])
+
+    def test_private_abstract_blocks_cli_gui_and_direct_requests(self):
+        note = json.loads((ROOT / 'examples/iclr2024.json').read_bytes())['notes'][0]
+        note['content']['abstract']['readers'] = ['Private_Group']
+        record = normalize_forum(2024, note)
+        paper, reviews, _, comments = record
+        self.assertEqual(paper['paper_abstract'], '')
+        reason = 'Demo2024: a nonempty abstract is required'
+        for builder in (build_user_message, build_human_sheet):
+            with self.subTest(builder=builder), self.assertRaisesRegex(ValueError, reason):
+                builder(paper, reviews, comments)
+        with self.assertRaisesRegex(ValueError, reason):
+            prepare_normalized(record)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / 'notes.json'
+            source.write_text(json.dumps({'notes': [note]}))
+            write_year(root, 2024, notes_file=source)
+            error = StringIO()
+            with redirect_stderr(error), self.assertRaises(SystemExit) as caught:
+                main(['--data-dir', str(root / '2024'), '--prompts-dir', str(root / 'output'),
+                      '--human-dir', str(root / 'sheets')])
+            self.assertEqual(caught.exception.code, 1)
+            self.assertIn(reason, error.getvalue())
+            self.assertFalse((root / 'output').exists())
+            self.assertFalse((root / 'sheets').exists())
 
     def test_source_order_and_partial_headers_in_a_new_annual_collection(self):
         with TemporaryDirectory() as tmp:
@@ -254,6 +286,31 @@ class PrepareTest(unittest.TestCase):
                 report = prepare_prompts(Path(tmp) / 'prompts', data_dir=corpus)
                 self.assertEqual(report['comment_order'], order)
                 self.assertEqual(report['model_instruction_profile'], 'guideline-grounding-v1')
+
+    def test_guideline_profile_depends_on_archived_bytes_even_at_default_path(self):
+        original = DEFAULT_GUIDELINE.read_bytes()
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            default, custom = root / 'default.md', root / 'custom.md'
+            default.write_bytes(original + b'\nEdited instructions.\n')
+            for name, data, profile in [('default', None, 'guideline-grounding-v1'),
+                                        ('edited_copy', default.read_bytes(), 'guideline-grounding-v1'),
+                                        ('archived_copy', original, 'study')]:
+                output = root / name
+                args = ['--data-dir', str(ROOT / 'Data/dev/corpus'), '--prompts-dir', str(output)]
+                if data is not None:
+                    custom.write_bytes(data)
+                    args += ['--guideline', str(custom)]
+                with patch('scripts.build_prompts.DEFAULT_GUIDELINE', default), redirect_stdout(StringIO()):
+                    main(args)
+                settings = json.loads((output / 'run_settings.json').read_bytes())
+                self.assertEqual(settings['comment_order'], 'study')
+                self.assertEqual(settings['model_instruction_profile'], profile)
+            for archived in (ROOT / 'Data/prompts/dev').glob('paper_*.json'):
+                updated = (root / 'default' / archived.name).read_bytes()
+                self.assertIn(b'traceable evidence', updated)
+                self.assertEqual(updated, (root / 'edited_copy' / archived.name).read_bytes())
+                self.assertEqual(archived.read_bytes(), (root / 'archived_copy' / archived.name).read_bytes())
 
     def test_allow_empty_output_directory_and_preserve_existing_human_ratings(self):
         with TemporaryDirectory() as tmp:

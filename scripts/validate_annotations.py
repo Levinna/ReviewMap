@@ -135,7 +135,8 @@ def describe_input(path, digest, keys, claims):
                     if not isinstance(value, str):
                         raise ValueError(f"{sidecar}: expected text for {field}")
                     description[field] = value
-        if name == "run" and "codings_sha256" in state and state["codings_sha256"] != digest:
+        if (path.name == "all_codings.jsonl" and "codings_sha256" in state
+                and state["codings_sha256"] != digest):
             raise ValueError(f"{sidecar}: saved coding file checksum differs from {path}")
         if "segment_inventory_sha256" in state:
             fingerprint = state["segment_inventory_sha256"]

@@ -48,6 +48,7 @@ class ManualCorpusTest(unittest.TestCase):
         self.assertIn("Score: 6", (packet / "combined.txt").read_text())
         record = json.loads((self.run / "corpus_run.json").read_text())
         self.assertTrue(record["valid"])
+        self.assertEqual(record["codings_sha256"], corpus.digest((self.run / "all_codings.jsonl").read_bytes()))
         self.assertEqual(record["headers"], "include")
         self.assertEqual(record["packet_manifest_sha256"], (self.replies / corpus.STAMP).read_text().strip())
         paper = self.run / "papers/paper_A"
@@ -117,6 +118,7 @@ class ManualCorpusTest(unittest.TestCase):
         self.assertFalse((self.run / "all_codings.jsonl").exists())
         report = json.loads((self.run / "corpus_run.json").read_text())
         self.assertFalse(report["valid"])
+        self.assertNotIn("codings_sha256", report)
         for result in report["papers"]:
             dest = self.run / "papers" / ("paper_" + result["paper_id"])
             self.assertFalse(result["valid"])

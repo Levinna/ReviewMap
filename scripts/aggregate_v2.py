@@ -14,14 +14,15 @@ from datetime import datetime, timezone
 import hashlib
 from itertools import combinations
 import json
+import math
 from pathlib import Path
 import re
 import statistics
 
 if __package__:
-    from .corpus_adapter import segment_inventory_sha256
+    from .corpus_adapter import file_sha256, segment_inventory_sha256
 else:
-    from corpus_adapter import segment_inventory_sha256
+    from corpus_adapter import file_sha256, segment_inventory_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "reviewmap-aggregation-v2"
@@ -161,8 +162,9 @@ def agreement(labels, kind):
     width = len(labels[0])
     if width < 2 or any(len(row) != width for row in labels):
         raise ValueError("Reliability requires a fixed number >=2 of ratings")
-    observed = sum(sum(c * (c - 1) for c in Counter(row).values()) / (width * (width - 1))
-                   for row in labels) / n
+    # Archived statistics are compared exactly. Python 3.12 changed sum() for floats.
+    observed = math.fsum(sum(c * (c - 1) for c in Counter(row).values()) / (width * (width - 1))
+                         for row in labels) / n
     if kind == "cohen":
         if width != 2:
             raise ValueError("Cohen's kappa requires exactly two ratings")
@@ -170,7 +172,7 @@ def agreement(labels, kind):
         chance = sum(a[value] * b[value] for value in set(a) | set(b)) / n**2
     elif kind == "fleiss":
         totals = Counter(value for row in labels for value in row)
-        chance = sum((count / (n * width))**2 for count in totals.values())
+        chance = math.fsum((count / (n * width))**2 for count in totals.values())
     else:
         raise ValueError(kind)
     undefined = abs(1 - chance) < 1e-15
@@ -384,6 +386,7 @@ def panel_input_provenance(config, expected, root):
     covered, missing = 0, 0
     segment_hashes = {}
     confirmed_runs = 0
+    run_files = {}
 
     def verify_segments(state, paper_ids, path):
         if "segment_inventory_sha256" not in state:
@@ -435,6 +438,13 @@ def panel_input_provenance(config, expected, root):
             complete = True
             for folder in model["dirs"]:
                 directory = root / folder / f"run_{number}"
+                codings = directory / "all_codings.jsonl"
+                # File identity also catches symlinks and hard links. Independent runs can agree byte for byte.
+                stat = codings.stat()
+                identity = (stat.st_dev, stat.st_ino) if stat.st_ino else codings.resolve()
+                if identity in run_files:
+                    raise ValueError(f"Duplicate run file: {codings} is already used as {run_files[identity]}")
+                run_files[identity] = codings
                 corpus, single = directory / "corpus_run.json", directory / "run.json"
                 packet = directory / "packet_manifest.json"
                 path = next((p for p in (corpus, single, packet) if p.is_file()), None)
@@ -445,10 +455,8 @@ def panel_input_provenance(config, expected, root):
                 state = read(path)
                 if not isinstance(state, dict) or state.get("valid", True) is not True:
                     raise ValueError(f"{path}: expected a valid run record")
-                if "codings_sha256" in state:
-                    codings = directory / "all_codings.jsonl"
-                    if hashlib.sha256(codings.read_bytes()).hexdigest() != state["codings_sha256"]:
-                        raise ValueError(f"{codings}: saved labels differ from the run record")
+                if "codings_sha256" in state and file_sha256(codings) != state["codings_sha256"]:
+                    raise ValueError(f"{codings}: saved labels differ from the run record")
                 settings = state.get("condition", {})
                 if not isinstance(settings, dict):
                     raise ValueError(f"{path}: expected run settings")

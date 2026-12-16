@@ -9,10 +9,12 @@ if __package__:
     from . import chat_annotation
     from .annotate_corpus import corpus_provenance, digest, inventory, prepared_provenance
     from .build_prompts import staged_directories
+    from .corpus_adapter import file_sha256
 else:
     import chat_annotation
     from annotate_corpus import corpus_provenance, digest, inventory, prepared_provenance
     from build_prompts import staged_directories
+    from corpus_adapter import file_sha256
 
 
 MANIFEST = "packet_manifest.json"
@@ -127,9 +129,11 @@ def import_replies(packets, replies, output, model, roles="combined", model_revi
                "roles": roles, "packet_manifest_sha256": packet_id, "valid": not failed, "papers": results,
                **provenance}
         if not failed:
-            with (stage / "all_codings.jsonl").open("wb") as stream:
+            merged = stage / "all_codings.jsonl"
+            with merged.open("wb") as stream:
                 for paper in papers:
                     stream.write((stage / "papers" / packet_name(paper) / "all_codings.jsonl").read_bytes())
+            run["codings_sha256"] = file_sha256(merged)
         (stage / "corpus_run.json").write_bytes(json_bytes(run))
     if failed:
         raise ValueError(f"Invalid replies for {', '.join(failed)}; see {output / 'corpus_run.json'}")

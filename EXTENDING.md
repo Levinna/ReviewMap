@@ -70,7 +70,7 @@ Supply one JSON object per paper, one per line.
 - Include `paper_id`, `title`, `abstract` and a list of `reviews`. Use a filename-safe ID such as `journal-001` and keep its mapping to the DOI separately. Paper `keywords` are optional.
 - Give each review a unique `reviewer_id` pseudonym within the paper and a `sections` object mapping names to text. Optional `score` and `confidence` values are numeric.
 
-The adapter splits paragraphs and list items, preserves custom section names and records source text and offsets. In free-text `Review` fields it recognizes headings. It retains explicit `Paper Summary` spans in the raw review and excludes them from coding.
+The adapter splits paragraphs and list items, preserves custom section names and records source text and offsets. In a free-text `Review`, the `review-sections-v2` parser recognizes combined headings such as `Strengths and Weaknesses:`. It keeps `Paper Summary` spans in the raw review and excludes them from coding.
 
 Already segmented? Pass the directory containing `papers.jsonl`, `reviews_metadata.jsonl` and `segmented_comments.jsonl` directly to `--data-dir`. See the [schema](Data/SCHEMA.md).
 
@@ -209,7 +209,7 @@ Each model votes across its runs, then the panel votes across models. Act ties f
 
 Use `$prompts/panel/final_consensus.jsonl` as `--predictions` in a comparison. Read `$prompts/panel/summary.json` for section rates, agreement, vote tiers and attribute coverage.
 
-The aggregator checks recorded prompt hashes across runs. For inputs split across directories, use the [configuration format](docs/CHAT_AND_MODELS.md#combine-single-paper-runs-into-a-panel).
+Use a separate directory for every run. The aggregator checks for reused files and verifies recorded hashes for prompts, segments and labels. For inputs split across directories, use the [configuration format](docs/CHAT_AND_MODELS.md#combine-single-paper-runs-into-a-panel).
 
 ## Inspect a new panel
 

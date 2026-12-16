@@ -22,6 +22,8 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_GUIDELINE = ROOT / 'Data/guidelines/annotation_guideline.md'
+# Identify the guideline used in the archived requests even if the default file is edited.
+STUDY_GUIDELINE_SHA256 = '499fe6723dcec89777c628cc90c3506f9b3438256ba10e93a1bed20f5a66bc80'
 CORPUS_FILES = ('papers.jsonl', 'reviews_metadata.jsonl', 'segmented_comments.jsonl')
 GROUNDING_RULE = ("For CAL, use yes when the reviewer's text gives traceable evidence for the value judgment. "
                   "Evidence can be the reviewer's assessment, a specific detail of the paper, or a comparison "
@@ -109,8 +111,17 @@ def reviewer_groups(comments, study_order):
     return groupby(comments, key=lambda c: c['reviewer_id'])
 
 
+def require_abstracts(papers):
+    missing = [p['paper_id'] for p in papers
+               if not isinstance(p.get('paper_abstract'), str) or not p['paper_abstract'].strip()]
+    if missing:
+        raise ValueError(f"{', '.join(missing)}: a nonempty abstract is required for annotation. "
+                         "Supply the abstract or exclude the affected papers before preparing prompts.")
+
+
 def build_user_message(paper, reviews_meta, comments, headers='include', *, study_order=False, study_instructions=None):
     """Build one user message, optionally replaying the study's ordering and instructions."""
+    require_abstracts([paper])
     reviewer_meta = {rm['reviewer_id']: rm for rm in reviews_meta}
 
     # Paper info section
@@ -172,6 +183,7 @@ def build_user_message(paper, reviews_meta, comments, headers='include', *, stud
 
 def build_human_sheet(paper, reviews_meta, comments, headers='include', *, study_order=False, human_level='full'):
     """Prepare an independent reader's act-only or full annotation materials."""
+    require_abstracts([paper])
     reviewer_meta = {rm['reviewer_id']: rm for rm in reviews_meta}
     md = (
         f"# Annotation Sheet — {paper['paper_id']}\n\n"
@@ -265,15 +277,15 @@ def read_corpus(data_dir, study_500):
 
 
 def corpus_indexes(papers, reviews, comments):
-    paper_ids = set()
+    papers_by_id = {}
     for row in papers:
         pid = row.get('paper_id')
         if (not isinstance(pid, str) or not pid.strip() or pid in ('.', '..')
                 or any(c in '/\\' or ord(c) < 32 for c in pid)):
             raise ValueError(f'Invalid paper ID for a prompt filename: {pid!r}')
-        if pid in paper_ids:
+        if pid in papers_by_id:
             raise ValueError(f'Duplicate paper ID: {pid}')
-        paper_ids.add(pid)
+        papers_by_id[pid] = row
         if not all(isinstance(row.get(k), str) for k in ('paper_title', 'paper_abstract')):
             raise ValueError(f'{pid}: paper_title and paper_abstract must be strings')
         keywords = row.get('paper_keywords')
@@ -285,7 +297,7 @@ def corpus_indexes(papers, reviews, comments):
     review_keys = {}
     for row in reviews:
         pid, reviewer = row.get('paper_id'), row.get('reviewer_id')
-        if not isinstance(pid, str) or pid not in paper_ids:
+        if not isinstance(pid, str) or pid not in papers_by_id:
             raise ValueError(f'Review references unknown paper: {pid!r}')
         if not isinstance(reviewer, str) or not re.fullmatch(r'[^|\s\x00-\x1f\x7f]+', reviewer_short(reviewer)):
             raise ValueError(f'{pid}: invalid reviewer ID {reviewer!r}')
@@ -313,6 +325,7 @@ def corpus_indexes(papers, reviews, comments):
             raise ValueError(f'Duplicate prompt comment ID: {key}')
         seen.add(key)
         grouped_comments[pid].append(row)
+    require_abstracts(papers_by_id[pid] for pid in grouped_comments)
     return by_paper, grouped_comments
 
 
@@ -402,12 +415,12 @@ def prepare_prompts(prompts_dir, *, study_500=False, data_dir=None, headers='inc
     if human_level == 'act' and human_dir is None:
         raise ValueError('Choose --human-dir for the act-only reading sheets')
     guideline_bytes = Path(guideline).read_bytes()
+    guideline_sha256 = sha256(guideline_bytes).hexdigest()
     guideline_text = guideline_bytes.decode('utf-8').replace('\r\n', '\n').replace('\r', '\n')
     system_message = build_system_message(guideline_text)
     papers, reviews, comments, inputs = read_corpus(data_dir, study_500)
     study_order, study_instructions = (True, True) if study_500 else study_profiles(inputs[0])
-    if study_instructions and Path(guideline).resolve() != DEFAULT_GUIDELINE:
-        study_instructions = guideline_bytes == DEFAULT_GUIDELINE.read_bytes()
+    study_instructions = study_instructions and guideline_sha256 == STUDY_GUIDELINE_SHA256
     reviews_by_paper, comments_by_paper = corpus_indexes(papers, reviews, comments)
     if not comments:
         raise ValueError('No codable comments in the selected corpus')
@@ -453,7 +466,7 @@ def prepare_prompts(prompts_dir, *, study_500=False, data_dir=None, headers='inc
             'human_level': human_level if sheets is not None else None,
             'segment_inventory_sha256': segment_inventory_sha256(comments),
             'header_metadata_coverage': header_coverage(reviews, codable_review_ids),
-            'inputs': inputs, 'guideline_sha256': sha256(guideline_bytes).hexdigest(),
+            'inputs': inputs, 'guideline_sha256': guideline_sha256,
             'counts': {'papers': len(papers), 'reviews': len(reviews),
                        'reviews_with_comments': len(codable_review_ids),
                        'comments': len(comments), 'prompts': len(manifest)},

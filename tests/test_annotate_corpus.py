@@ -147,6 +147,14 @@ class CorpusTests(unittest.TestCase):
         self.assertTrue((b.parent / "attempt_2/run.json").exists())
         self.assertEqual([json.loads(line)["paper_id"] for line in self.final.read_text().splitlines()], ["a", "b"])
         completed = self.final.read_bytes()
+        receipt = self.out / "corpus_run.json"
+        self.assertEqual(json.loads(receipt.read_bytes())["codings_sha256"], sha256(completed).hexdigest())
+        self.final.write_bytes(completed.replace(b'"FLAG"', b'"ASM"'))
+        self.assertNotEqual(self.final.read_bytes(), completed)
+        recovered = self.cli("--save-partial", "cached-only")
+        self.assertEqual(recovered.returncode, 0, recovered.stderr)
+        self.assertEqual(self.final.read_bytes(), completed)
+        self.assertEqual(json.loads(receipt.read_bytes())["codings_sha256"], sha256(completed).hexdigest())
         self.assertEqual(self.cli().returncode, 0)
         self.assertEqual(self.final.read_bytes(), completed)
         self.assertEqual(len(self.requests), 3)
@@ -261,6 +269,7 @@ class CorpusTests(unittest.TestCase):
         self.assertIn("Saved reply differs", corrupted.stderr)
         self.assertFalse(self.final.exists())
         self.assertEqual((self.out / ".all_codings.previous").read_bytes(), complete)
+        self.assertNotIn("codings_sha256", json.loads((self.out / "corpus_run.json").read_bytes()))
         self.assertEqual(len(self.requests), 2)
 
     def test_preflight_prompt_manifest_keyed_url_and_concurrent_writer(self):

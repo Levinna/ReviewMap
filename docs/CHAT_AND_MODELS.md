@@ -127,12 +127,12 @@ Set `--data-dir` to the directory for the [edition you collected](ICLR_YEARS.md)
 
 To form a new panel, collect three responses from each of three models to the same prompt. Keep the checkpoint and sampling settings fixed within a model. Give each response a fresh conversation and run directory, such as `local_runs/panel/qwen25/U0P622bfUN/run_2`.
 
-Save the configuration below as `local_runs/panel.json` with your own model names and paths. Each `dirs` entry points to the parent of `run_1`, `run_2` and `run_3`. For a corrected reply, use the successful output for that run. Model order breaks a three-way act tie.
+Save the configuration below as `local_runs/panel.json` with your own model names and paths. Use the comments file next to the prompt manifest so the aggregator can check the text and section of each comment. Give each model its own parent directory for `run_1`, `run_2` and `run_3`. For a corrected reply, use the successful output for that run. Model order breaks a three-way act tie.
 
 ```json
 {
   "condition": "one-paper-chat-panel",
-  "comments": ["local_corpus/one-paper/2024/segmented_comments.jsonl"],
+  "comments": ["local_runs/2024-prompts/segmented_comments.jsonl"],
   "models": [
     {"name": "chat-ui", "dirs": ["local_runs/panel/chat-ui/U0P622bfUN"]},
     {"name": "qwen25", "dirs": ["local_runs/panel/qwen25/U0P622bfUN"]},

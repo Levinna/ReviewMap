@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -103,6 +104,98 @@ class RoleViewsTest(unittest.TestCase):
             self.assertEqual(len(records(original.decode())["comments"]), 40)
             self.assertNotEqual(subprocess.run(args, capture_output=True).returncode, 0)
             self.assertEqual(dest.read_bytes(), original)
+
+
+@unittest.skipUnless(shutil.which("node"), "Node.js runs the embedded role-view script offline")
+class RoleViewScriptTest(unittest.TestCase):
+    def check_view(self, paper, checks):
+        page = render(paper)
+        script = page.split("<script>", 1)[1].split("</script>", 1)[0]
+        # Run the actual page script with only the DOM methods it needs for these checks.
+        setup = """
+            "use strict";
+            const assert = require("assert").strict;
+            const elements = {};
+            const document = {
+              getElementById(id) {
+                return elements[id] ??= {setAttribute(){}, querySelector(){}, querySelectorAll(){return [];}};
+              },
+              querySelectorAll(){return [];}
+            };
+            const plain = html => html.replace(/<[^>]*>/g, "");
+        """
+        setup += "document.getElementById('records').textContent = " + json.dumps(json.dumps(records(page))) + ";"
+        run = subprocess.run(["node"], input=setup + script + checks, text=True, capture_output=True)
+        self.assertEqual(run.returncode, 0, run.stderr)
+
+    def test_review_with_only_a_tie_broken_cal(self):
+        self.check_view(load_paper("2ius36JQUJ"), """
+            reviewer = reviewers.indexOf("Reviewer_1Cy2");
+            const review = group(reviewers[reviewer]);
+            const tied = review.find(row => row.comment_id === "S3");
+            assert.deepEqual(tied.votes, ["CAL", "FLAG", "ASM"]);
+            assert.equal(act(tied), "Open");
+            assert.ok(plain(evidence(tied)).includes("Saved act · CAL (tie-break by model order)"));
+            assert.equal(total(review, "CAL"), 0);
+            assert.ok(overview().includes("No comment has a CAL majority."));
+            own[rows.indexOf(tied)].link = {reply:"A response"};
+            comparing = true;
+            compareReplies();
+            assert.ok(plain($("pairs").innerHTML).includes("Saved act · CAL (tie-break by model order)"));
+            role = "reviewer";
+            assert.ok(overview().includes("No comment has a CAL majority."));
+            const missing = {...tied, code:null, votes:[null, null, null], fields:{}};
+            const one = {...tied, votes:["CAL", null, null]};
+            const two = {...tied, votes:["CAL", "CAL", null]};
+            for (const row of [tied, missing, one, two]) {
+              assert.ok(filters["Split or missing act votes"](row));
+              assert.equal(evidence(row).includes("Saved act"), row === tied);
+            }
+            assert.equal(act(two), "CAL");
+        """)
+
+    def test_panel_no_no_is_visible_but_cannot_be_confirmed(self):
+        paper = load_paper("0kZKtWleMS")
+        row = next(r for r in paper["comments"]
+                   if (r["reviewer_id"], r["comment_id"]) == ("Reviewer_nyqo", "W2"))
+        self.check_view(dict(paper, comments=[row]), """
+            const row = rows[0];
+            assert.ok(evidence(row).includes("Unanimous act vote (3/3)"));
+            assert.equal(filters["Split or missing act votes"](row), false);
+            const inputs = Object.entries(row.fields).map(([attr, field]) => ({
+              dataset:{attr}, value:field.value, focus(){document.activeElement = this;},
+              setAttribute(key,value){this[key] = value;}, removeAttribute(key){delete this[key];}
+            }));
+            $("act").value = act(row);
+            $("attrs").querySelectorAll = () => inputs;
+            $("apply").onclick();
+            assert.ok($("reading-error").textContent.includes("P1 and P2 cannot both be no"));
+            assert.equal(document.activeElement, inputs[0]);
+            assert.ok(inputs.every(field => field["aria-invalid"] === "true"));
+            assert.equal(own[0].reading, undefined);
+            inputs[0].value = "unresolved";
+            $("attrs").onchange();
+            assert.equal($("reading-error").textContent, "");
+            assert.ok(inputs.every(field => !field["aria-invalid"]));
+            $("apply").onclick();
+            assert.equal(own[0].reading.claim_relevant, "unresolved");
+            inputs[0].value = "no";
+            $("apply").onclick();
+            assert.equal(own[0].reading.claim_relevant, "unresolved");
+            assert.deepEqual(fieldValues(row), {claim_relevant:"no", standard_relevant:"no"});
+        """)
+
+    def test_single_model_does_not_use_panel_language(self):
+        paper = load_paper(CASE_PAPER)
+        row = next(r for r in paper["comments"] if r["code"] == "ASM")
+        self.check_view(dict(paper, coding_source="chat", models=["Chat"], comments=[dict(row, votes=["ASM"])]), """
+            assert.equal(act(rows[0]), "ASM");
+            assert.ok(evidence(rows[0]).includes("Provisional · Chat"));
+            assert.ok(!overview().includes("majority"));
+            assert.ok(!filters["Split or missing act votes"]);
+            role = "reviewer";
+            assert.ok(overview().includes("No CAL is marked here."));
+        """)
 
 
 if __name__ == "__main__":

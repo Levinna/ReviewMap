@@ -4,7 +4,7 @@ Use the ICLR adapter to prepare reviews for a new experiment. To reproduce the 2
 
 ## Try two comments, offline
 
-If you ran the [README demo](../README.md#try-two-comments-offline), [try your own model](#try-your-own-model-on-the-demo) with the prompt you built. Otherwise, prepare the fictional 2024 paper and its prompt offline.
+The [README demo](../README.md#try-two-comments-offline) uses a saved reply and its original prompt. To try your own model, split the same fictional review and build a fresh prompt with the current instructions.
 
 ```bash
 python3 scripts/iclr_corpus.py collect --year 2024 --all \
@@ -30,7 +30,7 @@ python3 scripts/chat_annotation.py import --prompt local_runs/demo-prompts/paper
   --output local_runs/my-chat-labels
 ```
 
-Compare `local_runs/my-chat-labels/all_codings.jsonl` with the [README demo](../README.md#try-two-comments-offline) reply in `local_runs/demo-labels/all_codings.jsonl` or the source in `local_corpus/demo/2024/segmented_comments.jsonl`. Use a new output directory for each import. For real reviews, try [one ICLR 2024 paper](CHAT_AND_MODELS.md#prepare-one-public-paper).
+Check `local_runs/my-chat-labels/all_codings.jsonl` against the source in `local_corpus/demo/2024/segmented_comments.jsonl`. To compare models, use this same prompt and a new output directory for each import. For real reviews, try [one ICLR 2024 paper](CHAT_AND_MODELS.md#prepare-one-public-paper).
 
 ## Choose a source and edition
 
@@ -82,7 +82,9 @@ Each completed year has its own directory. Retry a failed year under the same pa
 | `segmented_comments.jsonl` | One comment, section label and source location per row. `source_start` and `source_end` index Unicode characters in the matching review and field. |
 | `collection.json` | Source, year, parser version, per-file counts, section counts, unknown field names, and counts of papers or reviews without codable text. |
 
-The parser splits paragraphs and list items and keeps introductory text. Structured fields supply section names. In free text or combined fields, the parser uses explicit headings (`section_origin=heading`) and keeps the original field label elsewhere.
+The parser splits paragraphs and list items and keeps introductory text. Structured fields supply section names. In free text, `iclr-fields-v3` recognizes headings such as “Strengths and Weaknesses” and “Pros/Cons” as a combined section, including after a paper summary. Check `section_origin=heading` and the omitted spans in the raw review.
+
+Annotation requires an abstract for each paper with comments. If the builder reports missing abstracts, supply the text you have permission to use or exclude those papers before building prompts.
 
 Before comparing Strengths and Weaknesses across years, use the source offsets to check where each heading starts. A missing Weaknesses field can mean the reviewer discussed weaknesses in a general review field.
 

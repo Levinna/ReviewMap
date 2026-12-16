@@ -77,6 +77,7 @@ summary{cursor:pointer;color:var(--sea);font-weight:600}
 label{display:block;color:var(--dim);font-size:13px;font-weight:600}
 label select,textarea{display:block;margin-top:4px;color:var(--ink)}
 .edit .flex{align-items:end}
+#reading-error:not(:empty){margin-top:8px;color:var(--rust)}
 .primary{background:var(--sea);color:white;border-color:var(--sea)}
 .primary:hover{background:#0d524a}
 .task{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
@@ -204,8 +205,14 @@ if (paper.case) {
 const support = r => r.code ? r.votes.filter(v => v === r.code).length : 0;
 const act = r => ["ASM","CAL","FLAG"].includes(r.code) && (single || support(r) >= 2) ? r.code : "Open";
 const fieldValues = r => Object.fromEntries(Object.entries(r.fields).map(([key,f])=>[key,f.value]));
-const votes = r => support(r) === 3 ? "Unanimous 3/3" : support(r) === 2
-    ? (r.votes.every(Boolean) ? "Contested 2/3" : "2/3 · one absent") : "No majority";
+const bothNo = reading => reading.claim_relevant==="no" && reading.standard_relevant==="no";
+const votes = r => support(r) === 3 ? "Unanimous act vote (3/3)" : support(r) === 2
+    ? (r.votes.every(Boolean) ? "Split act vote (2/3)" : "Act vote (2/3) · one absent") : "No act majority";
+const split = "Split or missing act votes";
+const noCal = single ? "No CAL is marked here." : "No comment has a CAL majority.";
+// With one or zero votes there is no tie to break.
+const tieBreak = r => !single && support(r) === 1 && r.votes.filter(Boolean).length > 1
+    ? `<div>Saved act · <b>${esc(r.code)}</b> (tie-break by model order)</div>` : "";
 const group = reviewer => rows.filter(r => r.reviewer_id === reviewer);
 const total = (items, key) => items.filter(r => act(r) === key).length;
 const options = (items, selected) => items.map(x =>
@@ -217,7 +224,7 @@ let reviewer = -1;
 let filter = "All comments";
 const filters = {
   "All comments": () => true,
-  ...(single ? {"Open acts": r => act(r)==="Open"} : {"Split or missing votes": r => support(r) < 3}),
+  ...(single ? {"Open acts": r => act(r)==="Open"} : {[split]: r => support(r) < 3}),
   "Calibration": r => act(r) === "CAL",
   "Unresolved CAL grounding": r => act(r)==="CAL" && r.fields.grounded.value==="unresolved",
   "Assessment": r => act(r) === "ASM",
@@ -245,8 +252,7 @@ function overview() {
       <p>${total(data,"ASM")} assessments · ${total(data,"CAL")} calibrations ·
       ${total(data,"FLAG")+total(data,"Open")} for direct reading.
       ${total(data,"CAL") ? "Which assessment supports your value judgment?" :
-        (single ? "No CAL is marked here." : "The panel found no explicit CAL here.") +
-        " Is your judgment of significance clear in the text?"}</p></div>`;
+        noCal + " Is your judgment of significance clear in the text?"}</p></div>`;
   }
   if (role === "author") {
     return `<div class="intro"><strong>What would a response need to justify?</strong>
@@ -264,16 +270,17 @@ function overview() {
       <td><div class="bar" aria-hidden="true">${bar("ASM")}${bar("CAL")}</div></td>
       <td>${n("ASM")}</td><td class="cal">${n("CAL")}</td><td>${n("FLAG")}</td><td>${n("Open")}</td>
       <td>${grounds("yes")} / ${grounds("no")} / ${grounds("unresolved")}</td>
-      ${single ? "" : `<td>${items.filter(filters["Split or missing votes"]).length}</td>`}</tr>`;
+      ${single ? "" : `<td>${items.filter(filters[split]).length}</td>`}</tr>`;
   }).join("");
   return `<div class="intro"><strong>Which concerns remain open?</strong>
-    ${single ? "Select a review to read its comments." : "Select a review or start with split votes."}
+    ${single ? "Select a review to read its comments." : "Select a review or start with split act votes."}
     Check the evidence for each value judgment.
-    <p class="muted">${single ? "Open comments have no act assigned." : "Open acts have no majority."}
+    ${!single && !total(data,"CAL") ? `<p>${reviewer < 0 ? "" : `<strong>${esc(short(data[0]))}</strong> `}${noCal}</p>` : ""}
+    <p class="muted">${single ? "Open comments have no act assigned." : "Acts need at least two votes. Other comments stay Open."}
     Grounding counts cover CAL only.${paper.case?" Scores were recorded after discussion.":""}</p></div>
     <div class="scroll"><table aria-label="${single ? "Original coding" : "Original panel counts"} by review">
     <thead><tr><th>Review</th><th>Score</th><th>Act mix</th><th>ASM</th><th class="cal">CAL</th>
-    <th>FLAG</th><th>Open</th><th>CAL grounding · yes / no / unresolved</th>${single ? "" : "<th>Split or missing</th>"}</tr></thead>
+    <th>FLAG</th><th>Open</th><th>CAL grounding · yes / no / unresolved</th>${single ? "" : `<th>${split}</th>`}</tr></thead>
     <tbody>${profiles}</tbody></table></div>`;
 }
 
@@ -288,9 +295,11 @@ function evidence(r) {
     return `<div>${esc(fields[field])} <b>${esc(f.value)}</b>${counts}</div>`;
   }).join("");
   const open = single ? "Read the comment and choose an act, or leave it open." :
-    "Read the source directly. No act has two votes.";
+    "No act has two votes. Read the source directly." + tieBreak(r);
   const note = r.note ? `<div class="rationale"><b>Coding rationale</b> · ${esc(r.note)}</div>` : "";
-  const details = modelVotes + (label==="Open" ? open : attributes) + note;
+  const exception = !single && label==="ASM" && bothNo(fieldValues(r))
+    ? "<div>The panel counts P1 and P2 separately, so both can have a majority of no votes.</div>" : "";
+  const details = modelVotes + (label==="Open" ? open : attributes) + exception + note;
   return `<div class="flex"><h2>${id(r)}</h2><span class="muted">${esc(r.comment_section)}</span>
      <span class="chip ${label}">${meaning[label]}${label==="Open"?"":" · "+label}</span>
      <span class="chip ${tier}">${origin}</span></div>
@@ -300,7 +309,7 @@ function evidence(r) {
 
 function editFields(code, values) {
   const names = code==="ASM" ? ["claim_relevant","standard_relevant"] : code==="CAL" ? ["grounded"] : [];
-  return names.map(key => `<label>${fields[key]}<select data-attr="${key}">
+  return names.map(key => `<label>${fields[key]}<select data-attr="${key}" aria-describedby="reading-error">
     ${options(["unresolved","yes","no"],values[key])}</select></label>`).join("");
 }
 
@@ -314,7 +323,8 @@ function editor(reading, modified) {
     <div class="flex"><label>Act<select id="act">${options(Object.keys(meaning),reading.code)}</select></label>
     <div id="attrs" class="flex">${editFields(reading.code,reading)}</div>
     <button class="primary" id="apply">Confirm reading</button>
-    ${modified?`<button id="reset">Reset to ${single?"original":"panel"}</button>`:""}</div></div></details>`;
+    ${modified?`<button id="reset">Reset to ${single?"original":"panel"}</button>`:""}</div>
+    <p id="reading-error" role="alert"></p></div></details>`;
 }
 
 function outsideMenu(r, link) {
@@ -369,7 +379,7 @@ function compareReplies() {
       return `<div class="pair">
         <div><button data-jump="${i}" title="Read the full comment and inspect the coding">${id(r)} →</button>
           <p class="text">${quote(excerpt)}</p>
-          <div class="muted">${single ? act(r) : votes(r)+" · "+votesByAct}</div>${grounding}</div>
+          <div class="muted">${single ? act(r) : act(r)+" · "+votes(r)+" · "+votesByAct+tieBreak(r)}</div>${grounding}</div>
         <div><div class="eyebrow">${study ? esc(link.id)+" · Author reply, paraphrased" : "Author reply · My link"}</div>
           <p>${esc(link.reply)}</p></div>
         <div><div class="eyebrow">${study ? "Appendix G · Interpretation" : "My interpretation"}</div>
@@ -472,13 +482,26 @@ function showDetail() {
   $("note").value = state.notes[role] || "";
   $("note").oninput = e => {state.notes[role] = e.target.value;};
   if (role==="chair") bindReply(state);
+  $("attrs").onchange = () => {
+    $("reading-error").textContent = "";
+    for (const field of $("attrs").querySelectorAll("select")) field.removeAttribute("aria-invalid");
+  };
   $("act").onchange = e => {
     const code = e.target.value;
+    $("reading-error").textContent = "";
     $("attrs").innerHTML = editFields(code,code===reading.code?reading:{});
   };
   $("apply").onclick = () => {
-    state.reading = {code:$("act").value};
-    for (const field of document.querySelectorAll("[data-attr]")) state.reading[field.dataset.attr] = field.value;
+    const draft = {code:$("act").value};
+    const attrs = $("attrs").querySelectorAll("select");
+    for (const field of attrs) draft[field.dataset.attr] = field.value;
+    if (draft.code==="ASM" && bothNo(draft)) {
+      $("reading-error").textContent = "For your ASM reading, P1 and P2 cannot both be no. Recheck the act or leave an uncertain field unresolved.";
+      for (const field of attrs) field.setAttribute("aria-invalid","true");
+      attrs[0].focus();
+      return;
+    }
+    state.reading = draft;
     showDetail();
   };
   if ($("reset")) $("reset").onclick = () => {delete state.reading; showDetail();};

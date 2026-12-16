@@ -77,7 +77,11 @@ class GuiCodingTests(unittest.TestCase):
         preview = gui.prepare_normalized(normalized, "include")
         self.assertEqual([r["comment_id"] for r in preview["comments"]], ["S1", "W1"])
         self.assertIn("(score: 6, confidence: 3)", preview["prompt"])
-        paper = gui.classify_normalized(normalized, "include", source="demo")
+        original = chat_annotation.load_prompt(gui.EXAMPLES / "demo_prompt.json")
+        self.assertNotEqual(chat_annotation.combined_message(original), preview["prompt"])
+        with patch.object(chat_annotation, "coding_rows", wraps=chat_annotation.coding_rows) as parse:
+            paper = gui.classify_normalized(normalized, "include", source="demo")
+            parse.assert_called_once_with(original, gui.demo_answer())
         self.assertEqual(paper["models"], ["Qwen3-4B-Instruct-2507"])
         self.assertEqual(paper["coding_source"], "demo")
         self.assertEqual([r["code"] for r in paper["comments"]], ["ASM", "CAL"])

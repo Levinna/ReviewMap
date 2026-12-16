@@ -5,9 +5,24 @@ import unittest
 
 from scripts.corpus_adapter import normalize_sections, write_corpus
 from scripts.iclr_corpus import write_year
+from scripts.gui_coding import prepare
 
 
 class AdapterTest(unittest.TestCase):
+    def test_free_text_summary_and_combined_evaluations_match_gui(self):
+        value = ('Paper Summary: Recap only.\n\nStrengths and Weaknesses:\n'
+                 '- Strong theory.\n- Low impact.\nQuestions:\n- What is the baseline?')
+        record = dict(paper_id='paper-a', title='Title', abstract='Abstract.', reviews=[
+            dict(reviewer_id='Reader1', sections={'Review': value})])
+        _, _, raw, comments = normalize_sections(record)
+        preview = prepare(record)
+        for rows in (comments, preview['comments']):
+            self.assertEqual([row['comment_text'] for row in rows],
+                             ['- Strong theory.', '- Low impact.', '- What is the baseline?'])
+        span, = raw[0]['omitted_spans']
+        self.assertEqual(value[span['source_start']:span['source_end']], 'Recap only.')
+        self.assertNotIn('Recap only.', preview['prompt'])
+
     def test_invalid_section_names_and_optional_ratings(self):
         for fields in ({'sections': {'Title|Summary': 's'}}, {'score': True},
                        {'confidence': 'high'}, {'score': float('inf')}):
